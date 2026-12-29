@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代名詞 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1>代名詞 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'格と所有代名詞',q:[
+{id:'12-13',s:'Between you and ___ he may not be telling the truth.',o:['I','me','mine'],a:2,j:'ここだけの話だが、彼は本当のことを言っていないかもしれない。',w:'between は前置詞なので、and でつながれた2つ目の語も目的格にします。you は主格も目的格も同じ形なので、つられて I を選ばないこと。'},
+{id:'12-12',s:'This is peculiar to ___ Japanese.',d:'これは我々日本人に特有なことです。',f:[['us']],w:'前置詞 to の後なので目的格 us です。us と Japanese は同格で「私たち日本人」。主語の位置なら We Japanese になります。'},
+{id:'12-21',s:'I like the canary and ___ beautiful song.',o:['its','it’s'],a:1,j:'私はそのカナリアと、その美しいさえずりが好きだ。',w:'「それの」は its。it’s は it is か it has の短縮形です。所有格にアポストロフィは付きません。'},
+{id:'11-237',s:'He didn’t have a computer of his own, so they let him borrow ___.',o:['their','theirs','them','themselves'],a:2,j:'彼は自分のコンピュータを持っていなかったので、彼らは自分たちのものを貸してあげた。',w:'their computer を1語で表す所有代名詞が theirs です。their は後ろに名詞が必要。them では「彼ら自身を借りる」ことになります。'},
+{id:'11-238',s:'___ was a present from my father.',o:['My old camera of this','My old this camera','This my old camera','This old camera of mine'],a:4,j:'私のこの古いカメラは、父からの贈り物だった。',w:'this と my は並べて使えません。どちらか一方だけを名詞の前に置き、所有は of mine として後ろに回します。'}],
+p:[['前置詞＋目的格','between you and me ／ to us Japanese'],['its と it’s','its「それの」／ it’s ＝ it is, it has'],['所有代名詞','「〜のもの」を1語で：mine, yours, his, hers, ours, theirs（it にはない）'],['二重所有格','a, this, that, some, no ＋名詞＋ of mine']],m:'this と my はけんかする。my は of mine にして後ろへ。'},
+{t:'it と one',q:[
+{id:'11-221',s:'“Have you ever seen a bear?” “Yes, I saw ___ in Ueno Zoo three years ago.”',o:['it','that','one','him'],a:3,j:'「クマを見たことがある？」「ええ、3年前に上野動物園で見たわ」',w:'one ＝ a bear。「クマというもの」のうちの1頭で、特定のクマではありません。it は the bear、つまり前に出たそのクマを指します。'},
+{id:'11-222',s:'I will lend Jane the money if she needs ___.',o:['one','it','the one','so'],a:2,j:'もしジェーンがそのお金を必要としているなら、貸しましょう。',w:'the money という特定のものを指すので it。money は数えられない名詞なので、one では受けられません。'},
+{id:'11-223',s:'“What kind of watch shall I buy?” “Get ___.”',o:['one Swiss','French one','a Japanese one','American watch'],a:3,j:'「どんな腕時計を買ったらいいでしょうか」「日本製を買いなさい」',w:'one に形容詞が付くと、a ＋形容詞＋ one の形になります。one Swiss は語順が誤り、残りの2つは冠詞がありません。'},
+{id:'11-224',s:'“It’s hard to look up words in this new dictionary.” “Then why don’t you use ___ you were using before?”',o:['a one','it','one another','the one'],a:4,j:'「この新しい辞書は引きにくいよ」「それなら、前に使っていたのを使ったら？」',w:'「前に使っていた」という修飾で1冊に決まるので the one です。it は、後ろに説明の語句を付けて限定することができません。'},
+{id:'11-227',s:'The new designs are more elegant than the old ___.',o:['it','that','ones','them'],a:3,j:'新しいデザインは、古いものより優雅だ。',w:'designs の代わりなので複数形の ones。形容詞 old が前に付けられるのは one / ones だけです。'},
+{id:'11-225',s:'Yoshiko likes red wine better than ___.',o:['a white one','white one','white','the white one'],a:3,j:'ヨシコは白ワインより赤ワインが好きだ。',w:'wine は数えられない名詞なので one で受けられません。white wine の wine を省いて white だけにします。'}],
+p:[['it','the ＋名詞。前に出た「それ」そのもの'],['one','a ＋名詞。同じ種類の、どれか1つ'],['the one ＋修飾語句','説明が付いて1つに決まるとき'],['形容詞＋ one / ones','a Japanese one ／ the old ones'],['数えられない名詞','one は使えない。white (wine) のように名詞を省く']],m:'it は「それ」、one は「そういうの」。数えられなければ one は不可。'},
+{t:'that・those・such',q:[
+{id:'11-228',s:'The population of Tokyo is larger than ___ of Osaka.',o:['those','which','one','that'],a:4,j:'東京の人口は大阪の人口より多い。',w:'that ＝ the population。後ろに of 〜 が付く「the ＋単数名詞」の代わりは that です。大阪と人口を直接比べないこと。'},
+{id:'11-231',s:'The writer thinks that in Japan decisions are often made in ways which ___ countries.',c:['from','of','those','are different','some other Asian'],r:['are different','from','those','of','some other Asian'],j:'筆者は、日本では他のいくつかのアジア諸国とは異なる方法で決定がなされることが多いと考えている。',w:'比べる相手は「国」ではなく「方法」です。ways は複数なので、that ではなく those（＝ the ways）で受けます。'},
+{id:'11-230',s:'Cars imported from other countries are a lot better than ___ made in the country.',o:['all','them','those','which'],a:3,j:'他の国から輸入された車は、その国で生産された車よりずっとよい。',w:'those ＝ the cars。that / those は of 〜 だけでなく、過去分詞などの修飾語句も後ろに取れます。them は後ろから修飾できません。'},
+{id:'11-232',s:'___ present at the meeting supported the plan.',o:['They','That','Who','Those'],a:4,j:'会議に出席していた人たちは、その計画を支持した。',w:'those present ＝ those (who were) present「出席していた人々」。They は後ろから修飾できません。'},
+{id:'11-233',s:'Americans expect honest, sincere answers to their questions, and they will take answers as ___.',o:['it','so','such','well'],a:3,j:'アメリカ人は質問に正直で誠実な答えを期待しており、答えをそのようなものとして受け取る。',w:'as such「そういうものとして」。such は前の honest, sincere answers を受けます。as well は「〜もまた」。'},
+{id:'12-37',s:'Return to your work, and ___ immediately.',d:'仕事に戻りなさい、それも今すぐに。',f:[['that']],w:'and that「しかも、それも」。前の文全体を that で受けて、強調したい情報を付け足す表現です。'}],
+p:[['that of 〜','the ＋単数名詞（数えられない名詞も可）の代わり'],['those of 〜','the ＋複数名詞の代わり'],['those ＋分詞・形容詞','those made in 〜 ／ those present「出席者」'],['as such','そういうものとして'],['and that','しかも、それも']],m:'比較の相手は「同じ種類のもの」にそろえる。単数は that、複数は those。'},
+{t:'形式主語・形式目的語の it',q:[
+{id:'11-234',s:'___ he hadn’t thought about the importance of the plan until then.',d:'トムは、そのときまで計画の重要性について考えていなかったとわかって驚いた。',c:['it','that','to','Tom','realize','surprised'],r:['it','surprised','Tom','to','realize','that'],w:'It が形式主語、to realize 以下が本当の主語です。surprise は「驚かせる」なので、人（Tom）は目的語になります。'},
+{id:'11-235',s:'I thought ___ good-bye.',d:'さよならも言わず、彼女がアメリカに行ってしまったのは変だと私は思いました。',c:['for','that','America','strange','she','it','without saying','had left'],r:['it','strange','that','she','had left','for','America','without saying'],w:'think it ＋形容詞＋ that 〜。it が形式目的語で、that 以下が中身です。leave for 〜「〜へ向かう」にも注意。'},
+{id:'11-236',s:'I ___ business.',d:'私が商売に成功したのは叔父のおかげです。',c:['my uncle','it','owe','succeeded','that','to','in','I'],r:['owe','it','to','my uncle','that','I','succeeded','in'],w:'owe A to B「AはBのおかげだ」の A に it を置き、中身を that 節で後ろに回した決まった形です。'}],
+p:[['It ＋動詞＋ to do / that 〜','長い主語を後ろに回す'],['think [find, make] it ＋形容詞＋ to do / that 〜','長い目的語を後ろに回す'],['owe it to ＋人＋ that 〜','〜なのは（人）のおかげだ']],m:'まず it を置く。中身は後から to か that で説明する。'},
+{t:'both・either・neither・none',q:[
+{id:'11-239',s:'Although Ken and I wanted to eat out last night, ___ of us had enough money.',o:['either','neither','no one','no'],a:2,j:'昨晩ケンと私は外食したかったが、2人とも十分なお金を持っていなかった。',w:'2人について「どちらも〜ない」は neither。no one は後ろに of を取れません。Although があるので、後半は否定の内容です。'},
+{id:'11-240',s:'“Would you like either of these hats?” “No, I don’t want ___, thanks.”',o:['both','either','neither','none of these'],a:2,j:'「これらの帽子のどちらかをいかがですか」「いいえ、どちらもほしくありません」',w:'not 〜 either ＝ neither で全部否定です。not 〜 both は「両方ほしいわけではない」という部分否定。neither と none では not と二重になります。'},
+{id:'11-241',s:'There are many shops on ___ side of the road.',o:['any','another','either','both'],a:3,j:'道の両側にたくさんの店がある。',w:'道の側は2つなので either ＋単数名詞「どちらの〜にも」。both なら both sides と複数形になります。'},
+{id:'11-242',s:'Fortunately, ___ of the three school children were hurt yesterday.',o:['either','neither','nobody','none'],a:4,j:'幸い、昨日は3人の児童のうち誰もけがをしなかった。',w:'3人以上の「誰も〜ない」は none。either と neither は2人のとき。nobody は後ろに of を取れません。'},
+{id:'11-243',s:'I wanted some cake, but there was ___ left.',o:['none','no','any','much'],a:1,j:'ケーキがほしかったが、まったく残っていなかった。',w:'none ＝ no cake。none は1語で名詞の働きをし、数えられない名詞にも使えます。no は後ろに名詞が必要です。'},
+{id:'11-245',s:'___ parents will come to Gifu next Monday.',o:['His both','Both his','His both of','Both his of'],a:2,j:'今度の月曜日に、彼の両親が岐阜に来る。',w:'both は所有格や the よりも前に置きます。both his parents ＝ both of his parents。'}],
+p:[['2つ・2人','both「両方」／ either「どちらか、どちらでも」／ neither「どちらも〜ない」'],['3つ・3人以上','all ／ any ／ none'],['全部否定','not 〜 either ＝ neither ／ not 〜 any ＝ none'],['部分否定','not 〜 both「両方とも〜というわけではない」'],['名詞の数','either side（単数）／ both sides（複数）'],['no と none','no ＋名詞 ／ none は1語で名詞']],m:'まず数を数える。2なら both・either・neither、3以上なら all・any・none。'},
+{t:'each・every・any',q:[
+{id:'11-244',s:'___ of these four students has written an essay.',o:['Both','Every','Each','Some'],a:3,j:'これら4人の学生は、それぞれ作文を書いた。',w:'has が決め手で、主語は単数扱いです。each of ＋複数名詞は正しい形ですが、every of とは言えません。both と some は複数扱いです。'},
+{id:'11-248',s:'“If you won the prize, what would you do with the money, Julie?” “I would like to visit ___ in the world.”',o:['every country','all country','every countries','every places'],a:1,j:'「賞金をもらったら何をする、ジュリー？」「世界中のすべての国に行ってみたいわ」',w:'every の後ろは単数名詞です。all を使うなら all the countries と複数形にします。'},
+{id:'11-246',s:'You can catch ___ of these buses. They all go to the city center.',o:['any','every','most','some'],a:1,j:'これらのバスのどれに乗ってもいいですよ。みんな都心に行きます。',w:'肯定文の any は「どれでも」。「全部が都心へ行く」という2文目が根拠です。every は of を取れず、most と some では2文目と合いません。'},
+{id:'11-249',s:'Please take one of these pills ___ ___ hours.',d:'この錠剤を6時間ごとに1錠、飲んでください。',f:[['every'],['six','6']],w:'every ＋数詞＋複数名詞「〜ごとに」。every の後ろは単数が原則ですが、この形は「6時間」をひとまとまりと見る例外です。'},
+{id:'11-250',s:'Susan has a private piano lesson ___ weekday: Monday, Wednesday, Friday.',o:['every one','every other','every third','day after'],a:2,j:'スーザンは月・水・金と、平日の1日おきにピアノの個人レッスンを受けている。',w:'every other ＋単数名詞「1つおきの」。every third なら「3日に1回」で、月・水・金に合いません。'}],
+p:[['each','each ＋単数 ／ each of ＋複数（どちらも単数扱い）'],['every','every ＋単数だけ。every of は不可'],['any（肯定文）','どれでも。any of 〜 も可'],['every six hours','6時間ごとに ＝ every sixth hour'],['every other day','1日おきに']],m:'every は of が嫌い、後ろは単数。例外は「every ＋数字＋複数」。'},
+{t:'another・other・others',q:[
+{id:'11-251',s:'“Kathy and her sister are so alike.” “Yes, I can’t tell one from ___.”',o:['another','other','others','the other'],a:4,j:'「キャシーと彼女の姉［妹］はとても似ているね」「ええ、見分けがつかないわ」',w:'2人のうち1人が one、残った1人は決まっているので the other です。tell A from B「AとBを見分ける」。'},
+{id:'11-253',s:'I have three sons; one lives in Chicago and ___ live in New York.',o:['other','others','another','the others'],a:4,j:'息子が3人いる。1人はシカゴに、残りはニューヨークに住んでいる。',w:'3人から1人を引いた残り全員なので the others。the がないと「残り全部」とは決まりません。live から複数とわかります。'},
+{id:'11-254',s:'Some of my classmates like volleyball and ___ enjoy tennis.',o:['another','other','others','the other'],a:3,j:'バレーボールが好きな級友もいれば、テニスを楽しむ級友もいる。',w:'some 〜 others …「〜する人もいれば、…する人もいる」。残り全員とは限らないので the は付きません。other は単独では名詞になりません。'},
+{id:'11-252',s:'I’m going to sell this car and get ___ one.',o:['another','new','different','other'],a:1,j:'この車を売って、別の車を買うつもりだ。',w:'another ＝ an ＋ other なので、冠詞なしで使えるのはこれだけです。ほかの語なら a new one, a different one のように a が必要です。'},
+{id:'11-257',s:'If you want to get it, you’ll have to pay ___ ten dollars.',o:['another','other','others','the another'],a:1,j:'それを手に入れたいなら、あと10ドル払う必要がある。',w:'another ＋数詞＋複数名詞「あと〜」。10ドルをひとまとまりと考えるので、複数名詞の前でも使えます。another few weeks も同じです。'},
+{id:'12-57',s:'To study economics is one thing; to learn how to make money is quite ___.',f:[['another']],j:'経済学を学ぶことと、金もうけの方法を学ぶことは、まったく別のことだ。',w:'A is one thing; B is (quite) another.「AとBは別問題だ」。one と another が組になります。'},
+{id:'11-256',s:'Passengers came in one after ___.',o:['another','one','others','two'],a:1,j:'乗客が次々とやって来た。',w:'one after another「次々と」。終わりの決まっていない連続なので another です。'},
+{id:'11-258',s:'He doesn’t understand the feelings of ___.',d:'彼には人の気持ちがわからない。',o:['other','others','peoples','another'],a:2,w:'others 1語で other people「他人」の意味です。peoples は「諸民族」。'},
+{id:'12-61',s:'We had better apologize to her for it in some way ___.',o:['or else','or other','or so','and so on','and all that'],a:2,j:'何らかの方法で、そのことを彼女に謝ったほうがいい。',w:'some 〜 or other「何らかの〜」。はっきり決めずに言う表現です。or else は「さもないと」、or so は「〜かそこら」。'},
+{id:'11-247',s:'Tom and Mary became ___ through mutual friends.',o:['acquainted each other','acquainted themselves','acquainted with','acquainted with each other'],a:4,j:'トムとメアリーは共通の友人を通じて知り合いになった。',w:'each other は副詞ではなく代名詞なので、become acquainted with の with が必要です。talk with each other も同じで、love each other は他動詞なので前置詞が要りません。'}],
+p:[['one 〜 the other …','2つのうち、1つと残りの1つ'],['one 〜 the others …','3つ以上のうち、1つと残り全部'],['some 〜 others …','〜もいれば、…もいる（ほかにもいるかもしれない）'],['another ＋単数 ／ another ＋数詞＋複数','別の、もう1つの ／ あと〜'],['決まった表現','one after another「次々と」／ A is one thing, B is another「別問題」／ some 〜 or other「何らかの〜」'],['each other','代名詞。自動詞の後では前置詞が必要']],m:'残りが全部決まるなら the。単数は other、複数は others。'},
+{t:'most と almost',q:[
+{id:'11-259',s:'He is smart enough to be able to answer ___ questions I ask him.',o:['almost','almost of','all most','most of the'],a:4,j:'彼は私が尋ねるほとんどの質問に答えられるほど頭がいい。',w:'most of the ＋名詞「（特定の）〜の大部分」。almost は副詞なので、名詞を直接修飾したり of を続けたりできません。'},
+{id:'11-261',s:'___ Japanese like to eat rice.',o:['Almost all','Most of','Almost','Almost of'],a:1,j:'ほとんどすべての日本人は、お米を食べるのが好きだ。',w:'almost は all を修飾して almost all ＋名詞にします。most を使うなら Most Japanese か Most of the Japanese。most of の後ろには the などが必要です。'}],
+p:[['most ＋名詞','most Japanese ＝ almost all Japanese（一般に）'],['most of the ＋名詞','＝ almost all (of) the ＋名詞（特定の集団の中で）'],['almost','「ほとんど」という副詞。all, every, no などを修飾する']],m:'almost の後ろに all を確認。of を付けたら the も付ける。'},
+{t:'some系・any系・nothing',q:[
+{id:'12-47',s:'There aren’t ___ plates on the shelf.',o:['some','any','no'],a:2,j:'棚には皿が1枚もない。',w:'not 〜 any ＝ no。aren’t がすでに否定なので、no を入れると二重否定になります。'},
+{id:'12-49',s:'He cares so little about his meal that ___ will do so long as it fills his stomach.',o:['anything','everything','nothing','something'],a:1,j:'彼は食事にほとんど関心がないので、腹がふくれさえすれば何でもよい。',w:'肯定文の anything は「何でも」。〜 will do は「〜で間に合う」。2つの中から「どちらでもよい」なら Either will do. です。'},
+{id:'11-264',s:'The policeman asked him about the crime but his mother said he had ___ to do with it.',o:['nobody','anything','anybody','nothing'],a:4,j:'警察官はその犯罪について彼に尋ねたが、母親は、彼は何も関係していないと言った。',w:'have nothing to do with 〜「〜とまったく関係がない」。肯定文に anything を入れても、否定の意味にはなりません。'},
+{id:'11-265',s:'I got the book for nothing.',d:'下線部 for nothing と同じ意味のものを選びなさい。',o:['free of charge','for a charge','at a charge','with a charge'],a:1,j:'私はその本を無料で手に入れた。',w:'for nothing「無料で」＝ free of charge ＝ for free。文脈によっては「むだに」の意味にもなります。'},
+{id:'11-266',s:'My computer isn’t working properly.<br>＝ There is something ___ ___ my computer.',f:[['wrong'],['with']],j:'私のコンピュータはどこか調子が悪い。',w:'something is wrong with 〜「〜はどこか調子が悪い」。something を修飾する形容詞は後ろに置きます。'},
+{id:'12-45',s:'There is ___ noble ___ that lady.',d:'あの女の人にはどことなく気品がある。',f:[['something'],['about','in']],w:'There is something ＋形容詞＋ about 〜「〜にはどことなく…なところがある」。something も形容詞は後ろです。'},
+{id:'12-46',s:'He is ___ of a musician.',o:['anybody','anyone','somebody','something'],a:4,j:'彼はちょっとした音楽家だ。',w:'something of a 〜「ちょっとした〜」。人の話でも somebody にはしません。much of a 〜（否定文で「たいした〜ではない」）も同じ型です。'}],
+p:[['not 〜 any ＝ no','否定は1回だけ'],['anything（肯定文）','何でも。Anything will do.'],['something ＋形容詞','形容詞は後ろ。something wrong with 〜 ／ something noble about 〜'],['something of a 〜','ちょっとした〜'],['have nothing to do with 〜','〜と関係がない'],['for nothing','無料で ＝ free of charge ／ むだに']],m:'-thing の形容詞は後ろから。肯定文の any は「何でも」。'},
+{t:'that節の代わりをする so と not',q:[
+{id:'11-262',s:'“Will the library be open on Saturday?” “___”',o:['To get some books.','I love to read.','I suppose so.','Not many people.'],a:3,j:'「図書館は土曜日に開いていますか」「開いていると思います」',w:'so ＝ that the library will be open on Saturday。前の文の内容を so 1語で受けます。'},
+{id:'11-263',s:'“That wasn’t a very wise thing to do, was it?” “I ___.”',o:['don’t suppose','don’t suppose it','suppose it not','suppose not'],a:4,j:'「それはあまり賢いことではなかったね」「そうだね、賢くなかったと思う」',w:'否定の that 節は not 1語で受けます。I suppose not. ＝ I don’t suppose so. なので、don’t suppose を使うなら so が必要です。'}],
+p:[['I think [suppose, guess] so.','そう思う'],['I suppose not. ＝ I don’t suppose so.','そうではないと思う'],['I hope not. ／ I’m afraid not.','この2つは not だけ。I don’t hope so. とは言わない']],m:'肯定は so、否定は not。hope と afraid は not 専用。'},
+{t:'再帰代名詞（-self）',q:[
+{id:'12-38',s:'If we want to succeed in life, we must help ___.',o:['ours','us','ourselves','oneself'],a:3,j:'人生で成功したければ、自ら努力しなければならない。',w:'主語と目的語が同じ人なので再帰代名詞。主語 we に合わせて ourselves です。oneself は辞書の見出しの形や、主語が one のときの形です。'},
+{id:'12-42',s:'My child, you must do it ___.',o:['yourself','yourselves','in yourself'],a:1,j:'坊や、それは自分でやらなければいけないよ。',w:'「自分で」と主語を強める用法です。呼びかけの相手は My child で1人なので、単数の yourself。'},
+{id:'11-267',s:'The party was great. We enjoyed ___ very much.',o:['us','with us','ourselves','by ourselves'],a:3,j:'パーティーはすばらしかった。私たちは大いに楽しんだ。',w:'enjoy oneself「楽しく過ごす」＝ have a good time。enjoy は他動詞で、目的語が必要です。'},
+{id:'11-268',s:'Please help ___ to some of the cakes on the table.',o:['myself','itself','yourself','ourselves'],a:3,j:'テーブルの上のケーキを自由に取って食べてください。',w:'help oneself to 〜「〜を自由に取って食べる［飲む］」。命令文の主語は you なので yourself です。'},
+{id:'11-269',s:'You’ll be staying with us for a month, so just ___ at home.',o:['you’re supposed','you’re leaving','make yourself','get used to'],a:3,j:'1か月間うちに泊まるのだから、くつろいでください。',w:'make oneself at home「くつろぐ」。at home は「自宅にいるように気楽な状態で」という意味です。'},
+{id:'11-270',s:'I’ve been living ___ myself since my brother went abroad to do research.',o:['from','at','into','by'],a:4,j:'兄［弟］が研究のために外国へ行ってから、私はひとりで暮らしている。',w:'by oneself「ひとりで」＝ alone。for oneself は「独力で、自分のために」です。'},
+{id:'11-271',s:'___ ourselves, I’d actually rather stay home tonight.',o:['As','With','From','Between'],a:4,j:'ここだけの話だが、実は今夜は家にいたい。',w:'between ourselves「ここだけの話だが」＝ between you and me（1番）。'},
+{id:'11-272',s:'He was beside himself with rage.',d:'下線部 beside himself with rage の意味に最も近いものを選びなさい。',o:['a bit angry','a bit relieved','very relieved','very angry'],a:4,j:'彼は怒りでわれを忘れた。',w:'beside oneself (with 〜)「（〜で）われを忘れて」。自分が自分の横（beside）に出てしまったイメージです。rage は「激怒」。'},
+{id:'12-41',s:'This idea is not ___ itself a bad one.',o:['by','for','in','of'],a:3,j:'この考えは、それ自体は悪いものではない。',w:'in itself「それ自体は、本質的に」。主語が複数なら in themselves になります。'},
+{id:'12-43',s:'He is very kind.<br>＝ He is kindness ___.<br>＝ He is ___ kindness.',f:[['itself'],['all']],j:'彼は親切そのものだ。',w:'抽象名詞＋ itself ＝ all ＋抽象名詞「〜そのもの」＝ very ＋形容詞。主語が人でも、kindness を強めるので himself ではなく itself です。'}],
+p:[['動詞＋ -self','enjoy oneself 楽しむ ／ help oneself to 自由に取る ／ make oneself at home くつろぐ'],['by oneself','ひとりで ＝ alone'],['for oneself','独力で、自分のために'],['to oneself','自分だけに'],['in itself','それ自体は'],['between ourselves','ここだけの話だが'],['beside oneself','われを忘れて'],['in spite of oneself','思わず'],['kindness itself ＝ all kindness','親切そのもの']],m:'主語と目的語が同じなら -self。前置詞が付いたら熟語として覚える。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='daimeishi-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+function full(q){const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 空所${k+1}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=q.s.replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d?`<span class="jp">${q.d}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3><div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.includes(norm(v[k])))}}
+ else{if(v.length<q.c.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
