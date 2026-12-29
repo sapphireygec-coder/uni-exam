@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>話法 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1>話法 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書きかえは空所に1語ずつ入れて「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'ふつうの文を伝える（that節）',q:[
+{id:'s28',s:'He said to me, “You are kind to my brother.”<br>＝ He told me that ___ was kind to ___ brother.',f:[['I'],['his']],j:'彼は私に「君はぼくの弟に親切だね」と言った。',w:'You は聞き手の「私」なので I、my は話し手の「彼」なので his です。「誰が誰に言ったか」を先に確かめると間違えません。'},
+{id:'s507',s:'He said to me, “You will be sorry for it.”<br>＝ He ___ me that ___ ___ be sorry for it.',f:[['told'],['I'],['would']],j:'彼は私に「君はそのことを後悔するよ」と言った。',w:'say to ＋人は tell ＋人に変えます。told が過去なので、will は would になります。'},
+{id:'s520',s:'He said to her, “You may be able to answer this question.”<br>＝ He ___ her that ___ ___ be able to answer that question.',f:[['told'],['she'],['might']],j:'彼は彼女に「君ならこの質問に答えられるかもしれない」と言った。',w:'You は聞き手の「彼女」なので she、may は might になります。this が that に変わっている点も確認しましょう。'},
+{id:'t44',s:'He said, “I have seen the picture before.”<br>＝ He said that ___ ___ seen the picture before.',f:[['he'],['had']],j:'彼は「その絵を前に見たことがある」と言った。',w:'現在完了は過去完了になります。過去形も同じく過去完了です。聞き手が書かれていないので、said は told にしません。'}],
+p:[['say that 〜 ／ tell ＋人＋ that 〜','聞き手がいれば tell'],['I, my ／ you, your','I は話し手、you は聞き手に置きかえる'],['現在形 → 過去形','is → was、will → would、may → might、can → could'],['現在完了・過去形 → 過去完了','have seen, saw → had seen'],['this → that ／ these → those ／ here → there ／ now → then','話し手から見た近いものは、遠いものへ']],m:'変えるのは3つ。人・時制・近いことば（this, here, now）。'},
+{t:'時制を変えない場合',q:[
+{id:'k25',s:'My doctor said to me, “You should reduce your screen time.”<br>＝ My doctor told me that I ___ reduce my screen time.',o:['should','shall','will','can'],a:1,j:'医者は私に、画面を見る時間を減らすように言った。',w:'should, had better, used to, ought to は過去形にあたる別の形がないので、そのまま使います。'},
+{id:'k2',s:'Copernicus discovered that the earth ___ round.',o:['is','was','has been','looked'],a:1,j:'コペルニクスは、地球が丸いことを発見した。',w:'いつの時代も変わらない事実は、discovered（過去）の後ろでも現在形のままにするのが原則です。'}],
+p:[['不変の真理・科学的事実','現在形のまま'],['今も続く習慣','現在形のままでよい'],['歴史上の事実','過去形のまま（過去完了にしない）'],['should, had better, ought to, used to','そのまま'],['仮定法','そのまま']],m:'いつでも正しいことは現在形、歴史は過去形のまま。'},
+{t:'命令・依頼を伝える',q:[
+{id:'s508',s:'He said to me, “Don’t call me after ten.”<br>＝ He told me ___ ___ call ___ after ten.',f:[['not'],['to'],['him']],j:'彼は私に「10時を過ぎたら電話しないで」と言った。',w:'命令文は tell ＋人＋ to do、否定の命令文は tell ＋人＋ not to do。Don’t call me の me は、話し手の「彼」なので him です。'},
+{id:'s509',s:'He said to me, “Close the window, please.”<br>＝ He ___ me ___ ___ the window.',f:[['asked'],['to'],['close']],j:'彼は私に「窓を閉めてください」と言った。',w:'please が付く依頼は ask ＋人＋ to do にします。please 自体は間接話法では消えます。'},
+{id:'c7',s:'She said to me, “Please try again tomorrow.”<br>＝ She asked me ___ ___ again the ___ day.',f:[['to'],['try'],['next','following']],j:'彼女は私に「明日もう一度試してみてください」と言った。',w:'tomorrow は the next [following] day になります。話した日と伝える日が違うと「明日」がずれるからです。'},
+{id:'r9',s:'“Please don’t share this with anyone until we have confirmed the details,” the manager said to the team.<br>＝ The manager urged the team not to share it with anyone until ___ ___ confirmed the details.',f:[['they'],['had']],j:'「詳細を確認するまで、これを誰にも共有しないでください」と部長はチームに言った。',w:'until の節の中も、人と時制を変えます。we は they に、have confirmed は had confirmed に。urge ＋人＋ (not) to do「〜する（しない）ように強く促す」。'}],
+p:[['tell ＋人＋ to do','命令「〜しなさい」'],['ask ＋人＋ to do','依頼。please が目印'],['tell [ask] ＋人＋ not to do','否定の命令・依頼'],['advise, warn, urge, order ＋人＋ to do','助言・警告・強い勧め・命令']],m:'命令は tell、please は ask。Don’t は not to。'},
+{t:'疑問文を伝える',q:[
+{id:'s524',s:'He said to me, “Are you busy?”<br>＝ He ___ me ___ ___ ___ busy.',f:[['asked'],['if','whether'],['I'],['was']],j:'彼は私に「忙しいですか」と尋ねた。',w:'Yes / No で答える疑問文は ask ＋人＋ if [whether] S V。後ろは「主語＋動詞」の順に戻します。'},
+{id:'s525',s:'He said to me, “Where does she live?”<br>＝ He ___ me ___ she ___.',f:[['asked'],['where'],['lived']],j:'彼は私に「彼女はどこに住んでいますか」と尋ねた。',w:'疑問詞はそのままつなぎの言葉になるので、if は要りません。does は消え、live が時制の一致で lived になります。'},
+{id:'s511',s:'He said to me, “Where did you buy the dictionary?”<br>＝ He ___ me where ___ ___ ___ the dictionary.',f:[['asked'],['I'],['had'],['bought']],j:'彼は私に「その辞書をどこで買ったのですか」と尋ねた。',w:'did you buy は「過去形」の疑問文なので、過去完了 had bought になります。前の問題（現在形→過去形）と比べて覚えます。'},
+{id:'v1',s:'He said to me, “Who broke the window?”<br>＝ He ___ me ___ ___ ___ the window.',f:[['asked'],['who'],['had'],['broken']],j:'彼は私に「誰が窓を割ったのですか」と尋ねた。',w:'who が主語なので、もともと「主語＋動詞」の順です。語順はそのままで、時制だけを broke から had broken に変えます。who の後ろに he や did を入れないこと。'}],
+p:[['ask ＋人＋ if [whether] S V','Yes / No で答える疑問文'],['ask ＋人＋疑問詞＋ S V','疑問詞で始まる疑問文'],['ask ＋人＋ who [what, which 〜] V','疑問詞が主語のとき。語順は変えない'],['do, does, did','消える。did があれば過去完了に'],['語順','「主語＋動詞」。文末は ? ではなくピリオド']],m:'疑問詞があればそのまま、なければ if。語順はふつうの文に戻し、who が主語なら変えない。'},
+{t:'提案・感嘆と、2つの文を伝える',q:[
+{id:'s523',s:'He said to us, “Let’s go for a drive.”<br>＝ He ___ that ___ ___ go for a drive.',f:[['suggested','proposed'],['we'],['should']],j:'彼は私たちに「ドライブに行こう」と言った。',w:'Let’s 〜 は suggest [propose] that we should do「〜しようと提案する」。suggest は「suggest ＋人」の形をとりません。should は省けます（we go）。'},
+{id:'s513',s:'She said, “Shall we eat out today?”<br>＝ She ___ that ___ should eat out ___ ___.',f:[['suggested','proposed'],['we','they'],['that'],['day']],j:'彼女は「今日は外食しましょうか」と言った。',w:'形は疑問文でも、内容は提案なので suggest を使います。asked if にはしません。today は that day になります。'},
+{id:'v2',s:'He said, “What a beautiful garden this is!”<br>＝ He said ___ a beautiful garden ___ ___.',f:[['what'],['that','it'],['was']],j:'彼は「なんて美しい庭なんだ」と言った。',w:'感嘆文は、what や how から始まる語順をそのまま残し、人・時制・近いことばだけを変えます。文末の「!」はピリオドになります。'},
+{id:'s514',s:'He said to me, “I am very busy. Please help me.”<br>＝ He told me that ___ ___ very busy ___ ___ ___ ___ help ___.',f:[['he'],['was'],['and'],['asked'],['me'],['to'],['him']],j:'彼は私に「とても忙しいんだ。手伝ってください」と言った。',w:'1文目はふつうの文なので told me that、2文目は依頼なので asked me to。種類の違う文は、伝える動詞を変えて and でつなぎます。'}],
+p:[['Let’s 〜 ／ Shall we 〜 ?','suggest [propose] (to ＋人) that we (should) do'],['What a 〜 ! ／ How 〜 !','say what a 〜 S V ／ say how 〜 S V（語順は変えない）'],['ふつうの文＋命令・依頼','told ＋人＋ that 〜 and told [asked] ＋人＋ to do'],['ふつうの文＋疑問文','told ＋人＋ that 〜 and asked ＋人＋ if 〜'],['ふつうの文＋ふつうの文','said that 〜 and that 〜（2つ目の that は省かない）']],m:'形ではなく中身で選ぶ。提案なら suggest。'},
+{t:'時と場所のことばを変える',q:[
+{id:'u1',s:'Susan said yesterday, “I will have to hand in this report tomorrow.”<br>＝ Susan said yesterday that ___ ___ have to hand in that report ___.',f:[['she'],['would'],['today']],j:'スーザンは昨日、「明日このレポートを提出しなければならない」と言った。',w:'昨日の時点での「明日」は、伝えている今から見ると「今日」です。いつも the next day にするのではなく、実際の日に合わせます。9番は「いつ言ったか」がわからないので the next day でした。'},
+{id:'g8',s:'He said to her, “Please wait here.”<br>＝ He asked her to wait ___.',d:'あとで、別の場所にいる人に伝える場合',f:[['there']],j:'彼は彼女に「ここで待っていてください」と言った。',w:'言った場所を離れて伝えるので、here は there になります。今も同じ場所にいて伝えるなら、here のままで正しい文です。'}],
+p:[['today → that day ／ tonight → that night','now → then'],['tomorrow → the next [following] day','yesterday → the day before [the previous day]'],['next week → the next [following] week','last week → the week before [the previous week]'],['three days ago → three days before','ago は before に'],['here → there ／ this → that','場所や物が、今は手元にないとき'],['実際の日や場所がわかるとき','それに合わせる。昨日の tomorrow は today、同じ場所なら here のまま']],m:'言いかえ表は丸暗記しない。「今・ここ」から見て、いつ・どこかを考える。'},
+{t:'間接話法を直接話法に戻す',q:[
+{id:'s29',s:'She told me that she would never forget my service.<br>＝ She said to me, “___ will never forget ___ service.”',f:[['I'],['your']],j:'彼女は私に「あなたのご尽力は決して忘れません」と言った。',w:'話し手の she は I、聞き手の my は your に戻します。いつもの逆の順に考えます。'},
+{id:'w2',s:'He told her not to worry about the deadline.<br>＝ He ___ ___ her, “___ worry about the deadline.”',f:[['said'],['to'],['Don’t','Do not']],j:'彼は彼女に「締め切りのことは心配しないで」と言った。',w:'told ＋人は said to ＋人、not to do は Don’t 〜 に戻します。'},
+{id:'r8',s:'He asked me whether I had finished reading the report he had sent the day before.<br>＝ “___ ___ finished reading the report I sent ___?” he asked me.',f:[['Have'],['you'],['yesterday']],j:'「昨日送った報告書は、もう読み終えましたか」と彼は私に尋ねた。',w:'whether は Yes / No の疑問文だった印です。had finished を現在完了に、the day before を yesterday に戻します。'},
+{id:'w5',s:'It was announced that the meeting would be held online the following week.<br>＝ The director announced, “The meeting ___ be held online ___ week.”',f:[['will'],['next']],j:'「会議は来週オンラインで開催します」と責任者は発表した。',w:'would は will に、the following week は next week に戻します。It was announced that 〜 は「〜と発表された」で、話し手を示さない間接話法です。'}],
+p:[['told ＋人 → said to ＋人','時制は1つ現在に近づける（would → will、had done → have done / did）'],['to do ／ not to do','命令文 ／ Don’t 〜'],['if, whether → Yes / No の疑問文','疑問文の語順と ? に戻す'],['the next day → tomorrow','the day before → yesterday ／ that day → today']],m:'戻すときは「その場で本人が言った言葉」を声に出してみる。'},
+{t:'描出話法',q:[
+{id:'k26',s:'',d:'描出話法を含むものを選びなさい。',o:['She thought that she had made the right decision.','She paused. Had she really made the right decision? Would she ever know?','She said, “I think I made the right decision.”','She told him that she thought she had made the right decision.'],a:2,j:'彼女は立ち止まった。本当に正しい決断だったのだろうか。いつかわかる日が来るのだろうか。',w:'「彼女は思った」も引用符もないのに、疑問文の語順で心の声が書かれています。人と時制は間接話法と同じ（she, had made）、語順は直接話法と同じです。'},
+{id:'e47',s:'She stared at the notification on her phone. Was he really not coming?<br>＝ She stared at the notification on her phone and wondered ___ he ___ really not coming.',f:[['if','whether'],['was']],j:'彼女はスマートフォンの通知を見つめた。彼は本当に来ないのだろうか。',w:'描出話法をふつうの間接話法に直すと、wonder if [whether] S V「〜だろうかと思う」になります。長文では、地の文に突然出てくる疑問文が描出話法の目印です。'}],
+p:[['直接話法','She thought, “Is he really not coming?”'],['間接話法','She wondered if he was really not coming.'],['描出話法','Was he really not coming?（引用符も「思った」もない）'],['見分け方','物語の地の文に出てくる疑問文・感嘆文。訳すときは「〜だろうか」と心の声にする']],m:'人と時制は間接、語順は直接。登場人物の心の声。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='wahou-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+function full(q){const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 空所${k+1}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:${q.l?'100%':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=q.s.replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d?`<span class="jp">${q.d}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3><div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
