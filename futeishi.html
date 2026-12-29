@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不定詞 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1>不定詞 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'名詞用法と it … to do',q:[
+{id:'p1',s:'My plan ___ my car before I buy a house.',d:'私の計画は、家を買う前に車の支払いを済ませることです。',c:['for','to','paying','finish','is'],r:['is','to','finish','paying','for'],w:'S is to do「Sは〜することだ」。不定詞が補語になる名詞用法です。finish の後ろは動名詞、pay for 〜 で「〜の代金を払う」。'},
+{id:'p2',s:'We ___.',d:'その男を罰するのは間違っていると、私たちは考える。',c:['the','think','to','man','wrong','it','punish'],r:['think','it','wrong','to','punish','the','man'],w:'think it ＋形容詞＋ to do。it は形式目的語で、中身は to punish the man です。長い目的語を後ろに回しています。'},
+{id:'n130',s:'Her mother objected that it is ___ own.',d:'母親は、スージーがひとりで家にいるのは危険だと反対した。',c:['stay','to','her','on','home','for','dangerous','Susie'],r:['dangerous','for','Susie','to','stay','home','on','her'],w:'It is ＋形容詞＋ for A to do。it は形式主語、for Susie は「誰が」を表します。on one’s own「ひとりで」。'}],
+p:[['S is to do','Sは〜することだ'],['It is ＋形容詞＋ (for A) to do','（Aが）〜するのは…だ。it は形式主語'],['think [find, make] it ＋形容詞＋ to do','〜するのを…と思う。it は形式目的語']],m:'it は仮の置き場所。本当の中身は to do にある。'},
+{t:'不定詞の時制と受け身',q:[
+{id:'p3',s:'Jane appeared ___ ill for a few days.',o:['being','that she had been','to be','to have been'],a:4,j:'ジェーンは数日間、体調が悪かったようだった。',w:'「病気だった」のは appeared より前の時なので、完了不定詞 to have been にします。to be なら同じ時を表します。'},
+{id:'p4',s:'It is said that he was the richest man in the village.<br>＝ He ___ ___ ___ ___ ___ the richest man in the village.',f:[['is'],['said'],['to'],['have'],['been']],j:'彼は村でいちばんの金持ちだったと言われている。',w:'It is said that S … ＝ S is said to do。is（現在）より was（過去）が前なので to have been です。'},
+{id:'p5',s:'I am sorry not to ___ answered your letter sooner.',d:'お手紙にもっと早く返事を出さなくてすみません。',f:[['have']],w:'「すみません」と思う今より前のことなので not to have done。not は to の前に置きます。'},
+{id:'p6',s:'It’s a pity we didn’t visit Tom when we had the chance. I ___ him before he left the country.',o:['would like to see','should like to see','would like to have seen','would like having seen'],a:3,j:'機会があったのにトムを訪ねなかったのは残念だ。彼が国を離れる前に会いたかったのに。',w:'would like to have done「〜したかったのに（できなかった）」。前の文の didn’t visit から、実現しなかったとわかります。'},
+{id:'p7',s:'How often is it necessary to feed your pet?<br>＝ How often does your pet need ___ ___ ___?',f:[['to'],['be'],['fed']],j:'あなたのペットには、どのくらいの頻度でえさをやる必要がありますか。',w:'主語が your pet に変わり、「えさを与えられる」側になるので to be done です。feed の過去分詞は fed。'},
+{id:'p8',s:'I have ordered the cloth to ___ spread on the table.',d:'私はテーブルに布を広げるよう命じた。',f:[['be']],w:'order O to be done「Oが〜されるように命じる」。布は「広げられる」側です。spread は過去分詞も同じ形。'}],
+p:[['to do','述語動詞と同じ時、またはその後'],['to have done','述語動詞より前の時'],['S is said [seems, appears] to have done','Sは〜したと言われている［〜したようだ］'],['would like to have done','〜したかったのに（できなかった）'],['to be done','「〜される」側のとき']],m:'述語動詞より前なら to have done。「される」側なら to be done。'},
+{t:'不定詞の意味上の主語',q:[
+{id:'p9',s:'He ___ it.',d:'父親がそのことについて話さないのが一番よいと彼は思った。',c:['father','it','his','to','about','thought','not','speak','best','for'],r:['thought','it','best','for','his','father','not','to','speak','about'],w:'語順は「形式目的語 it →形容詞→ for A → not to do」。for his father が、話す人を表します。'},
+{id:'p10',s:'His original plan was that his son should go with him.<br>＝ His original plan was ___ his son to go with him.',f:[['for']],j:'彼の最初の計画は、息子が一緒に行くというものだった。',w:'that節の主語 his son は、不定詞では for his son と表します。'},
+{id:'p11',s:'Is there any reason why he should resign so suddenly?<br>＝ Is there any reason for ___ ___ ___ so suddenly?',f:[['him'],['to'],['resign']],j:'彼がそんなに急に辞める理由が何かあるのですか。',w:'reason for A to do「Aが〜する理由」。for は前置詞なので、he は目的格 him になります。'},
+{id:'p12',s:'We left it on the porch so that Mary might find it.<br>＝ We left it on the porch ___ Mary to ___.',f:[['for'],['find','find it']],j:'メアリーが見つけられるように、私たちはそれを玄関先に置いておいた。',w:'so that A might do ＝ for A to do「Aが〜するように」。目的を表す副詞用法に、意味上の主語が付いた形です。'},
+{id:'p13',s:'He was careless to make the same mistake.<br>＝ ___ ___ careless ___ him to make the same mistake.',f:[['It','it'],['was'],['of']],j:'同じ間違いをするとは、彼は不注意だった。',w:'careless は人の性質を表すので、for ではなく of です。He was careless と言えれば of、と考えます。kind, foolish, wise なども同じです。'}],
+p:[['for A to do','Aが〜する（ふつうの場合）'],['It is ＋人の性質＋ of A to do','kind, careless, foolish, rude, wise など'],['reason for A to do','Aが〜する理由']],m:'「A is ＋形容詞」と言えれば of、言えなければ for。'},
+{t:'不定詞の否定と代不定詞',q:[
+{id:'p14',s:'I felt like crying, yet I tried hard ___ ___ ___ my emotion appear on my face.',d:'私は泣きたかったが、感情を顔に出さないように懸命に努めた。',f:[['not'],['to'],['let']],w:'not to do「〜しないこと」。let O do「Oが〜するままにする」。後ろの appear が原形なので let とわかります。'},
+{id:'p16',s:'Go with him ___.',d:'気が向かなくても、彼といっしょに行きなさい。',c:['you','if','even','don’t','want','to'],r:['even','if','you','don’t','want','to'],w:'文末の to だけで to go with him を表します（代不定詞）。同じ動詞の繰り返しを避ける形です。'},
+{id:'n136',s:'The boy turned on his father’s computer, though he had been told ___.',o:['not do it','not to','to do not','to not'],a:2,j:'そうしないように言われていたのに、少年は父親のコンピュータの電源を入れた。',w:'told not to turn on his father’s computer の turn on 以下を省き、not to だけを残します。代不定詞でも not は to の前です。'}],
+p:[['not to do','not は to のすぐ前'],['tell [ask, warn, advise] O not to do','Oに〜しないように言う［頼む、注意する、助言する］'],['文末の to','前に出た動詞以下を省略した形'],['文末の not to','「〜しないように」の省略形']],m:'not は to の前。to で終わる文は、前の動詞を補って読む。'},
+{t:'疑問詞・関係代名詞＋ to do',q:[
+{id:'p17',s:'A quarrel ___ the land.',d:'その土地をどうするかについて口論が起こった。',c:['about','arose','do','to','what','with'],r:['arose','about','what','to','do','with'],w:'what to do が前置詞 about の目的語です。不定詞だけでは前置詞の目的語になれませんが、疑問詞が付けばなれます。do with 〜「〜を処理する」。'},
+{id:'p18',s:'He came to the crossroad and did not know ___ way to turn.',f:[['which']],j:'彼は交差点に来て、どちらへ曲がればよいかわからなかった。',w:'which ＋名詞＋ to do「どの〜を…すべきか」。疑問詞が名詞と組になる形です。'},
+{id:'p19',s:'I have something to tell you, but I don’t know ___ to put it.',d:'あなたに話したいことがあるが、どう言っていいかわからない。',f:[['how']],w:'how to do「どのように〜すべきか」。put it は「表現する」。目的語 it がそろっているので what は入りません。'},
+{id:'p20',s:'Will you advise me ___ to accept the offer or not?',f:[['whether']],j:'その申し出を受けるべきかどうか、助言してくれませんか。',w:'whether to do (or not)「〜すべきかどうか」。if to do とは言えません。'},
+{id:'p21',s:'He looked for the glasses with which ___ examine the papers.',f:[['to']],j:'彼は、書類を調べるための眼鏡を探した。',w:'前置詞＋関係代名詞＋ to do「それで〜するための…」。the glasses to examine the papers with と同じ意味です。'}],
+p:[['what [when, where, how] to do','何を［いつ、どこで、どのように］〜すべきか'],['which ＋名詞＋ to do','どの〜を…すべきか'],['whether to do (or not)','〜すべきかどうか。if は不可'],['名詞＋前置詞＋ which to do','それで〜するための…']],m:'疑問詞＋ to do は「〜すべきか」。大きな1つの名詞として使う。'},
+{t:'名詞を修飾する不定詞',q:[
+{id:'p22',s:'John is the second man ___ have qualified under the new system.',d:'新制度下で資格を得たのは、ジョンが2人目だ。',f:[['to']],w:'the first, the second, the last などが付く名詞は to do で修飾できます。ここは完了不定詞です。関係代名詞の who なら has qualified になります。'},
+{id:'p23',s:'His performance ___.',d:'彼の演技は申し分なかった。',c:['be','left','desired','to','nothing'],r:['left','nothing','to','be','desired'],w:'leave nothing to be desired「申し分ない」。「望まれるべきことを何も残さない」が元の意味です。much にすると「不満な点が多い」。'},
+{id:'p24',s:'I have some shopping ___ ___ this afternoon.',d:'午後はすこし買い物がある。',f:[['to'],['do']],w:'do some shopping「買い物をする」の関係から、some shopping to do「するべき買い物」となります。'},
+{id:'p25',s:'I have nothing to complain of about him.<br>＝ I have no fault to ___ ___ him.',f:[['find'],['with']],j:'彼については、何も不満がない。',w:'find fault with 〜「〜のあら探しをする」の fault が前に出た形です。熟語が分かれても、前置詞 with は残ります。'},
+{id:'p26',s:'He had no friend ___ play ___.',d:'彼には遊び友達がいなかった。',f:[['to'],['with']],w:'play with a friend の関係なので with が必要です。a house to live in, a chair to sit on も同じように考えます。'},
+{id:'p27',s:'There is no need ___.',d:'これは別に心配なさるような病気ではありません。（1語不要）',c:['worry','disease','to','this','ill','about'],r:['to','worry','about','this','disease'],w:'no need to do「〜する必要はない」。disease「病気」は名詞、ill は形容詞なので、ill が不要です。'},
+{id:'p28',s:'The woman had the ___ to show me the way to the bus stop.',o:['serious','clear','kindness','being'],a:3,j:'その女性は、親切にもバス停までの道を教えてくれた。',w:'have the ＋抽象名詞＋ to do「…にも〜する」。the の後ろなので名詞が入ります。was kind enough to show とほぼ同じ意味です。'},
+{id:'p29',s:'Soon, more Japanese will have a five-day workweek. The increase in leisure time ___ outdoor activities.',c:['more opportunities','them','to enjoy','will provide','with'],r:['will provide','them','with','more opportunities','to enjoy'],j:'まもなく、週休2日の日本人が増えるだろう。余暇が増えれば、野外活動を楽しむ機会も増えるだろう。',w:'provide A with B「AにBを与える」と、opportunity to do「〜する機会」の組み合わせです。'}],
+p:[['the first [last] ＋名詞＋ to do','最初に［最後に］〜する［した］人・もの'],['名詞＋ to do ＋前置詞','a friend to play with ／ a house to live in'],['need [opportunity, chance] to do','〜する必要［機会］'],['have the kindness to do','親切にも〜する'],['leave nothing to be desired','申し分ない']],m:'元の「動詞＋名詞」に戻す。前置詞が要るなら最後に残す。'},
+{t:'副詞用法の不定詞',q:[
+{id:'p30',s:'___ that you have passed all the tests.',d:'テストはすべて合格だ、と君に言えてうれしい。',c:['you','happy','tell','am','to','I'],r:['I','am','happy','to','tell','you'],w:'感情の原因「〜して（うれしい）」。glad, sorry, surprised などの後ろに来る不定詞です。'},
+{id:'p31',s:'The story of Anne’s terrible accident was painful ___.',o:['of listening','to be listened','to have listened to','to listen to'],a:4,j:'アンのひどい事故の話は、聞くのがつらかった。',w:'形容詞の意味を限定する用法「〜するのが…」。listen to the story の関係なので、最後に to が残ります。目的語は主語と同じなので書きません。'},
+{id:'p32',s:'London is such a large city that visitors ___.',c:['buses and the underground','get about','must','to','use'],r:['must','use','buses and the underground','to','get about'],j:'ロンドンはとても大きな都市なので、観光客は動き回るのにバスと地下鉄を使わなければならない。',w:'目的「〜するために」。get about は「動き回る」。must の後ろは原形なので、先に use が来ます。'},
+{id:'p33',s:'I awoke one morning and found that I was famous.<br>＝ I awoke one morning ___ find ___ famous.',f:[['to'],['myself']],j:'ある朝目が覚めると、私は有名になっていた。',w:'結果を表す awake to find 〜「目が覚めると〜とわかる」。主語と目的語が同じ人なので myself です。'},
+{id:'n127',s:'His grandfather lived ___ ninety-two and was the head of the company for many years.',o:['being','to be','for being','till he would be'],a:2,j:'彼の祖父は92歳まで生き、長年その会社の代表を務めた。',w:'結果を表す live to be ＋年齢「〜歳まで生きる」。「〜するために生きる」ではありません。grow up to be 〜「成長して〜になる」も同じ用法です。'},
+{id:'p34',s:'He ___ leisure.',d:'彼はあわてて結婚してゆっくり後悔した。',c:['at','married','in','haste','to','only','repent'],r:['married','in','haste','only','to','repent','at'],w:'only to do「…したが、結局〜しただけだった」。期待はずれの結果を表します。in haste「急いで」と at leisure「ゆっくり」が対になっています。'},
+{id:'p35',s:'What a fool he is ___ such a wonderful offer!',o:['reject','rejected','to reject','to be rejected'],a:3,j:'そんなすばらしい申し出を断るなんて、彼は何とばかなんだ。',w:'判断の根拠「〜するなんて」。He must be crazy to do 〜「〜するとは正気でないに違いない」も同じ用法です。'}],
+p:[['目的','〜するために'],['感情の原因','glad [sorry, surprised] to do「〜して…」'],['判断の根拠','What a fool ／ must be … to do「〜するなんて」'],['形容詞の限定','easy [painful, difficult] to do「〜するのが…」'],['結果','awake to find ／ live to be ／ grow up to be ／ only to do']],m:'結果の不定詞は前から訳す。awake・live・grow up・only が目印。'},
+{t:'目的をはっきり示す形',q:[
+{id:'p36',s:'I started early in order to avoid the rush hour.<br>＝ I started early so ___ to avoid the rush hour.',f:[['as']],j:'ラッシュアワーを避けるために、私は早く出発した。',w:'so as to do ＝ in order to do「〜するために」。目的だとはっきり示す言い方です。'},
+{id:'p37',s:'Please pack your suitcases and leave here immediately ___ miss the next bus.',o:['not so as to','as you don’t','not because you','so as not to'],a:4,j:'次のバスに乗り遅れないように、荷物をまとめてすぐにここを出てください。',w:'so as not to do「〜しないように」。not は to の前に入ります。in order not to do も同じ語順です。'}],
+p:[['in order to do ＝ so as to do','〜するために'],['in order not to do ＝ so as not to do','〜しないように']],m:'so と to の間に as。否定の not は to の直前。'},
+{t:'enough to・so … as to・too … to',q:[
+{id:'p38',s:'He was kind enough to lend me the money.<br>＝ He was ___ kind ___ ___ lend me the money.',f:[['so'],['as'],['to']],j:'彼は親切にも、私にお金を貸してくれた。',w:'形容詞＋ enough to do ＝ so ＋形容詞＋ as to do。形容詞が so と as の間に入る点が、目的の so as to と違います。'},
+{id:'p39',s:'The fire isn’t very hot, so it won’t heat the kettle.<br>＝ The fire isn’t ___ ___ ___ heat the kettle.',f:[['hot'],['enough'],['to']],j:'その火は、やかんを温められるほど熱くない。',w:'enough は形容詞・副詞の後ろに置きます。enough hot とはしません。'},
+{id:'p40',s:'The ice was thick ___ for me to walk on.',d:'その氷はとても厚かったので、私はその上を歩くことができた。',f:[['enough']],w:'形容詞＋ enough for A to do「Aが〜できるほど…」。walk on the ice の関係なので on が残ります。'},
+{id:'p41',s:'He is ___ vote for such a dishonest candidate in the election.',o:['enough intelligent not to','intelligent enough not to','intelligent to not enough','not enough intelligent to'],a:2,j:'彼は、選挙でそんな不誠実な候補者に投票しないだけの知性がある。',w:'enough は形容詞の後ろ、not は to の前。2つの語順を同時に満たすのは1つだけです。'},
+{id:'p42',l:1,s:'I thought ___.',d:'その話はうますぎて本当だとは思えなかった。<br>（1語を加えて並べかえ：be / it / to / good / true / was）',f:[['it was too good to be true']],w:'too … to do「…すぎて〜できない」の too が足りません。too good to be true「話がうますぎる」は決まった表現です。'},
+{id:'p44b',l:1,s:'This coffee is so hot that I can’t drink it.<br>＝ This coffee is ___.',d:'too を使い、「私には」の意味も入れて、is の後を最後まで書きなさい。',f:[['too hot for me to drink']],j:'このコーヒーは熱すぎて、私には飲めない。',w:'so … that A cannot do ＝ too … for A to do。最後に it を書いていたら誤りです。drink の目的語は主語 this coffee と同じなので、it は書きません。that節の主語 I は for me で表します。'}],
+p:[['形容詞＋ enough (for A) to do','（Aが）〜するのに十分…'],['so ＋形容詞＋ as to do','＝形容詞＋ enough to do'],['too ＋形容詞 (for A) to do','…すぎて（Aは）〜できない'],['文末の it','主語と同じものなら書かない。前置詞は残す']],m:'enough は後ろから、too は前から形容詞にかかる。'},
+{t:'原形不定詞',q:[
+{id:'p45',s:'“Peter hunts rabbits.” “Yes, I have watched him ___.”',o:['to doing that','to be done that','do that','to do that'],a:3,j:'「ピーターはウサギ狩りをするんだ」「ええ、しているのを見たことがあります」',w:'知覚動詞（watch, see, hear, feel など）＋ O ＋原形「Oが〜するのを見る［聞く、感じる］」。to は付きません。'},
+{id:'p46',s:'The bus driver did not come, and we were made ___ for over half an hour before we got on the bus.',o:['wait','to wait','waited','waiting'],a:2,j:'バスの運転手が来ず、私たちは乗るまで30分以上待たされた。',w:'make O do「Oに〜させる」を受け身にすると be made to do。能動態で消えていた to が戻ります。be seen to do も同じです。'},
+{id:'p47',s:'“I’m worried about Anna. She’s really been depressed lately. ___ in her room all day.” “That sounds serious.”',o:['All is she stay','She does all is stay','All she does stay is','All she does is stay'],a:4,j:'「アンナが心配なの。最近ひどく落ち込んでいて、一日中部屋にいるだけなのよ」「それは深刻だね」',w:'All S do is (to) do「Sは〜するだけだ」。All she does が主語で、is の後ろの to はよく省かれます。All you have to do is (to) do「〜しさえすればよい」も同じ形です。'}],
+p:[['see [hear, watch, feel] O do','Oが〜するのを見る［聞く、感じる］'],['make [let, have] O do','Oに〜させる'],['be made to do ／ be seen to do','受け身では to が戻る'],['All S do is (to) do','Sは〜するだけだ']],m:'知覚と使役は O の後ろに原形。受け身にすると to が復活。'},
+{t:'be to do',q:[
+{id:'p48',s:'The ___ tomorrow.',d:'その国際会議は、明後日、開催される予定です。',c:['after','be','conference','day','held','international','is','the','to'],r:['international','conference','is','to','be','held','the','day','after'],w:'予定「〜することになっている」。会議は「開かれる」側なので is to be held です。the day after tomorrow「明後日」。'},
+{id:'n148',s:'This assignment is ___ latest.',d:'この課題は、遅くとも水曜日には提出してください。',c:['at','be','by','submitted','the','to','Wednesday'],r:['to','be','submitted','by','Wednesday','at','the'],w:'義務・命令「〜しなければならない、〜しなさい」。課題は「提出される」側なので to be submitted です。at the latest「遅くとも」。'},
+{id:'p49',s:'The key ___ anywhere.',d:'そのキーはどこにも見つけられなかった。',c:['not','was','be','found','to'],r:['was','not','to','be','found'],w:'可能「〜できる」。否定文で、受け身の不定詞と一緒に使われるのがふつうです。not は be 動詞の後ろに置きます。'},
+{id:'p50',s:'___ successfully in today’s world.',d:'われわれは、現代の世界でうまく生き、また職場で成功するつもりなら、学び続けなければならない。',c:['keep','live and work','learning','if we are','we must','to'],r:['we must','keep','learning','if we are','to','live and work'],w:'意図「〜するつもりなら、〜したいなら」。if節の中の be to do は、この意味を考えます。keep doing「〜し続ける」。'}],
+p:[['予定','〜することになっている（未来の日時が目印）'],['義務・命令','〜しなければならない（期限や指示が目印）'],['可能','not to be done「〜できない」'],['意図','if S is to do「〜するつもりなら」'],['運命','〜する運命だった（過去形で）']],m:'訳は目印で決める。日時→予定、期限→義務、not to be done→可能、if→意図。'},
+{t:'独立不定詞',q:[
+{id:'p51',s:'To ___ with, I would like to talk about my new plan.',o:['take','get','make','begin'],a:4,j:'まず初めに、私の新しい計画についてお話ししたいと思います。',w:'to begin with「まず第一に」＝ to start with。'},
+{id:'p52',s:'People were badly hurt, to say ___ of the damage to the building.',d:'建物の被害は言うまでもなく、人間も被害を受けた。',f:[['nothing']],w:'to say nothing of 〜「〜は言うまでもなく」＝ not to mention 〜 ＝ not to speak of 〜。後ろに名詞が来ます。'},
+{id:'p53',s:'Lying is a bad habit, to say the ___ of it.',o:['least','worst','less','worse'],a:1,j:'うそをつくことは、控えめに言っても悪い習慣だ。',w:'to say the least (of it)「控えめに言っても」。「最も少なく言う」が元の意味です。'},
+{id:'p54',s:'___ to say, world peace is desirable for all people.',o:['When it comes','Why don’t you','Needless','Quite a few'],a:3,j:'言うまでもなく、世界平和はすべての人にとって望ましい。',w:'needless to say「言うまでもなく」＝ It goes without saying that 〜。to say nothing of と違い、文全体にかかります。'},
+{id:'n151',s:'Strange ___, I didn’t really enjoy the musical.',o:['said','saying','to say','say'],a:3,j:'奇妙なことに、私はそのミュージカルをあまり楽しめなかった。',w:'strange to say「奇妙なことに」。needless to say と同じ「形容詞＋ to say」の形です。'},
+{id:'n153',s:'I lost my bag, and ___ ___ matters worse it had all my money in it.',d:'バッグをなくしたんだが、さらに悪いことに、その中にお金がすべて入っていたんだ。',f:[['to'],['make']],w:'to make matters worse「さらに悪いことに」。make O C「OをCにする」で、「事態をより悪くすることには」が元の意味です。'},
+{id:'n154',s:'To ___ the truth, I still haven’t finished my homework.',o:['say','tell','speak','mention'],a:2,j:'実を言うと、まだ宿題を終わらせていない。',w:'to tell the truth「実を言うと」。tell the truth「本当のことを言う」、tell a lie「うそをつく」と、動詞は tell です。'}],
+p:[['to begin [start] with','まず第一に'],['to tell the truth','実を言うと'],['to make matters worse','さらに悪いことに'],['needless to say ／ strange to say','言うまでもなく ／ 奇妙なことに'],['to say the least (of it)','控えめに言っても'],['to say nothing of ＋名詞','〜は言うまでもなく'],['to be frank (with you) ／ so to speak','率直に言えば ／ いわば']],m:'文の飾りなので、外しても文は成り立つ。丸ごと覚える。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='futeishi-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+function full(q){const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 空所${k+1}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:${q.l?'100%':q.f.length>2?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=q.s.replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d?`<span class="jp">${q.d}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3><div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.includes(norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
