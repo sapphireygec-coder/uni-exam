@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第5章 仮定法 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第5章</small>仮定法 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+input.ng{background:var(--mark)}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.rel{margin-left:0}.rel a{color:var(--rose);font-weight:700}.rel ul{list-style:none;margin:8px 0 0;padding:0}.rel li{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'仮定法過去（今の事実に反する仮定）',q:[
+{id:'k1',s:'Tom would answer the phone himself if he ___ at home.',o:['is','were','would be','would have been'],a:2,j:'もしトムが家にいれば、自分で電話に出るだろうに。',w:'主節が would answer（would ＋原形）なので仮定法過去。「今、家にいない」という事実に反する仮定です。be 動詞は、主語が he でも were を使うのが基本です。if 節に would は入れません。'},
+{id:'k3',s:'___ the news?',d:'その知らせを聞いたら、メアリーはどうするだろうか。',c:['would','do','if','heard','Mary','what','she'],r:['what','would','Mary','do','if','she','heard'],w:'主節は「疑問詞＋ would ＋ S ＋原形」、if 節は過去形 heard です。形は過去形でも、今やこれからのことを仮定しています。'}],
+p:[['If S ＋過去形 〜, S ＋ would [could, might] ＋原形 …','もし（今）〜なら、…だろうに'],['be 動詞','主語に関係なく were が基本'],['意味','形は過去、内容は今（やこれから）のこと']],m:'今のことを1つ昔の形にずらす。would は主節だけ。'},
+{t:'仮定法過去完了（過去の事実に反する仮定）',q:[
+{id:'k4',s:'If I ___ more time then, I could have checked my report again.',o:['have','would have','had','had had'],a:4,j:'あのときもっと時間があったら、レポートをもう一度見直せたのに。',w:'then と could have checked から、過去の事実に反する仮定です。if 節は had ＋過去分詞なので、have「持っている」の had had になります。had が2つ並んでも誤りではありません。'},
+{id:'k5',s:'If we had known your new address, we ___ to see you.',o:['came','will come','would come','would have come'],a:4,j:'あなたの新しい住所を知っていたら、会いに行ったのに。',w:'if 節が had known なので、主節は would have ＋過去分詞です。「実際には知らなかったので、行かなかった」という過去のことを表します。'}],
+p:[['If S had ＋過去分詞 〜, S ＋ would [could, might] have ＋過去分詞 …','もし（あのとき）〜だったら、…だったろうに']],m:'過去のことなら、if 節は had、主節は would have。'},
+{t:'過去の仮定＋今の結果',q:[
+{id:'k6',s:'If I had been told so then, I ___ happier now.',o:['would be','will be','am','have been'],a:1,j:'あのときそう言ってもらっていたら、今はもっと幸せだろうに。',w:'if 節は then「あのとき」なので had been told、主節は now「今」なので would ＋原形です。過去と今が混ざるときは、時を示す語句で形を決めます。'}],
+p:[['If S had ＋過去分詞 〜（過去）, S ＋ would ＋原形 …（今）','もし（あのとき）〜だったら、（今ごろ）…だろうに'],['目印','if 節に then, last year など、主節に now, today, still など']],m:'if 節と主節を別々に見る。それぞれ「いつのことか」で決める。'},
+{t:'were to と should（これからの仮定）',q:[
+{id:'k8',s:'Even if the sun ___ in the west, he would not change his mind.',o:['would arise','were to rise','might raise','were to rouse'],a:2,j:'たとえ太陽が西から昇るとしても、彼は考えを変えないだろう。',w:'If S were to do「仮に〜するとしたら」。これから起こりそうにないことの仮定です。「昇る」は自動詞の rise。raise「上げる」と rouse「目を覚まさせる」は他動詞です。'},
+{id:'k9',s:'I don’t think he will stop by my office. But if he ___ while I’m out, give him more information.',o:['came','will come','should come','had come'],a:3,j:'彼が私の職場に立ち寄るとは思いません。でも、万一私の外出中に来たら、もっと情報を渡してください。',w:'If S should do「万一〜したら」。主節が命令文（give）になっているのが目印です。主節には、命令文のほか will や would も使えます。'}],
+p:[['If S were to do 〜, S ＋ would ＋原形','仮に〜するとしたら'],['If S should do 〜, 命令文 ／ will ／ would','万一〜したら']],m:'主節が命令文なら should。were to の主節は would。'},
+{t:'wish・If only・would rather',q:[
+{id:'k10',s:'Jim wishes he ___ better grades, but he isn’t willing to study harder.',o:['got','have got','gets','has'],a:1,j:'ジムはもっとよい成績ならいいのにと思っているが、もっと勉強しようとはしない。',w:'wish の後は、今の事実に反する願いなら過去形です。'},
+{id:'k11',s:'I wish I ___ enough money to buy the house around this time last year.',o:['had','could have','had had','should have'],a:3,j:'去年の今ごろ、その家を買うお金があったらよかったのに。',w:'last year とあるので、過去の事実に反する願いです。「願っている今」より前のことなので had ＋過去分詞、つまり had had になります。'},
+{id:'k12',s:'I ___.',d:'金曜日までには仕事を終えていただきたいのですが。',c:['would','wish','finish','the work','you','by','Friday'],r:['wish','you','would','finish','the work','by','Friday'],w:'I wish S would do「Sが（これから）〜してくれればいいのに」。相手への依頼や不満を表します。I would wish とつなげないこと。'},
+{id:'k13',s:'If ___ there were forty-eight hours in a day!',o:['only','merely','little','greatly'],a:1,j:'1日が48時間ありさえすればなあ。',w:'If only ＋仮定法 !「〜でありさえすればなあ」。I wish より強い願いを表します。後ろの形の決め方は wish と同じです。'},
+{id:'k14',s:'I ___ on the radio.',d:'ラジオをつけないでほしいのですが。',c:['didn’t','you','would','turn','rather'],r:['would','rather','you','didn’t','turn'],w:'would rather S ＋過去形「Sに〜してほしい」。否定は didn’t ＋原形です。自分がする場合は would rather ＋原形になります（第4章）。'}],
+p:[['wish S ＋過去形','（今）〜ならいいのに'],['wish S had ＋過去分詞','（あのとき）〜だったらよかったのに'],['wish S would do','（これから）〜してくれればいいのに'],['If only ＋仮定法 !','〜でありさえすればなあ'],['would rather S ＋過去形','Sに〜してほしい']],m:'願っている時点と同じなら過去形、それより前なら had ＋過去分詞。'},
+{t:'It is time・as if',q:[
+{id:'k15',s:'It is time she ___ to think about her future.',o:['begin','begins','is beginning','began'],a:4,j:'彼女はもう将来のことを考え始めてもいいころだ。',w:'It is time S ＋過去形「もう〜してもいいころだ」。「まだしていない」という今の事実に反するので過去形です。'},
+{id:'k78-98',s:'It is ___ time they came to the conclusion that he is guilty.',o:['tall','large','long','high'],a:4,j:'彼らはとっくに、彼が有罪だという結論に達していていいころだ。',w:'It is high time S ＋過去形「とっくに〜していていいころだ」。about time なら「そろそろ〜するころだ」です。'},
+{id:'k16',s:'He talks ___ about Australia.',d:'彼は、まるでオーストラリアのことは何でも知っているかのように話します。',c:['knew','if','everything','he','as'],r:['as','if','he','knew','everything'],w:'as if [though] S ＋過去形「まるで〜であるかのように」。「話す」のと「知っている」のが同じ時なので過去形です。主節が talked になっても knew のままです。'},
+{id:'k78-96',s:'He ___.',d:'彼は何事もなかったかのように振る舞った。',c:['had','if','acted','nothing','occurred','as'],r:['acted','as','if','nothing','had','occurred'],w:'「何事もなかった」のは「振る舞った」時点よりも前なので、as if の後は had ＋過去分詞です。前の問題と、時の前後で区別しましょう。'}],
+p:[['It is time S ＋過去形','もう〜してもいいころだ'],['It is high time ／ about time','とっくに ／ そろそろ'],['as if S ＋過去形','まるで（今）〜であるかのように'],['as if S had ＋過去分詞','まるで（それ以前に）〜したかのように']],m:'as if も wish と同じ。主節と同じ時なら過去形、前なら had ＋過去分詞。'},
+{t:'「〜がなければ」の表現',q:[
+{id:'k17',s:'If ___ not for his faults, I would marry Paul at once.',o:['it is','it were','there are','there were'],a:2,j:'欠点がなければ、すぐにでもポールと結婚するのに。',w:'if it were not for A「（今）Aがなければ」。主節が would marry なので、今のことです。there were は、後ろの not for とつながりません。'},
+{id:'k18',s:'Without his help, I could not have succeeded.<br>＝ If it ___ ___ ___ for his help, I could not have succeeded.',f:[['had'],['not'],['been']],j:'彼の助けがなかったら、私は成功できなかっただろう。',w:'if it had not been for A「（あのとき）Aがなかったら」。主節が could not have succeeded と過去のことなので、had ＋過去分詞の形にします。'},
+{id:'k19',s:'He recommended me, so I got a promotion.<br>＝ ___ ___ his recommendation, I would not have got a promotion.',f:[['But'],['for']],j:'彼の推薦がなかったら、私は昇進できなかっただろう。',w:'but for A「Aがなければ［なかったら］」＝ without A。今のことにも過去のことにも使えるので、いつのことかは主節の形でわかります。'}],
+p:[['if it were not for A','（今）Aがなければ'],['if it had not been for A','（あのとき）Aがなかったら'],['but for A ／ without A','どちらの意味にも使える']],m:'主節が would ＋原形なら were not、would have なら had not been。'},
+{t:'if の省略（倒置）',q:[
+{id:'k21',s:'___ he read my letter then, he would have understood me.',o:['If','Were','Did','Had'],a:4,j:'あのとき私の手紙を読んでいたら、彼は私のことを理解してくれただろうに。',w:'If he had read 〜 の if を省略すると、had が主語の前に出て Had he read 〜 となります。If では if he read と過去形になり、主節の would have understood と合いません。'},
+{id:'k22',s:'___, the government would have to act swiftly.',o:['If a serious crisis will arise','A serious crisis were to arise','Were a serious crisis to arise','Were a serious crisis arisen'],a:3,j:'仮に重大な危機が起これば、政府は速やかに行動しなければならないだろう。',w:'If a serious crisis were to arise の if を省略し、were を主語の前に出した形です。If I were in your place なら Were I in your place となります。'},
+{id:'k23',s:'___ you notice any suspicious bags, please inform the conductor.',o:['Could','Might','Should','Would'],a:3,j:'万一不審なかばんに気づいたら、車掌にお知らせください。',w:'If you should notice 〜 の if を省略した形です。「万一〜したら」の should で、主節が命令文なのも目印になります。'},
+{id:'k24',s:'___ that time, I would have given up the idea of studying abroad.',d:'あのときマイケルが助けてくれなかったら、私は留学をあきらめていたことだろう。',c:['for','been','had','at','Michael’s help','not','it'],r:['had','it','not','been','for','Michael’s help','at'],w:'If it had not been for A の if を省略した Had it not been for A です。語群に if がないので倒置だと気づきます。not は it の後に置き、Hadn’t it とはしません。'},
+{id:'k25',s:'A better bridge could have been built ___.',o:['if they didn’t assist us','had it been not for their help','having had them help us','had they offered assistance'],a:4,j:'彼らが援助を申し出てくれていたら、もっとよい橋が建てられただろうに。',w:'倒置の条件節は、主節の後にも置けます。If they had offered assistance の if を省略した形です。had it been not for は not の位置が誤りです。'}],
+p:[['If S were 〜 → Were S 〜','If I were you → Were I you'],['If S had ＋過去分詞 → Had S ＋過去分詞','If he had known → Had he known'],['If S should do → Should S do','万一〜したら'],['If S were to do → Were S to do','仮に〜するとしたら'],['If it had not been for A → Had it not been for A','Aがなかったら']],m:'if が消えたら were・had・should が前に出る。文頭にこの3つを見たら倒置を疑う。'},
+{t:'if を使わない仮定の表し方',q:[
+{id:'k26',s:'___, he would have passed the examination.',d:'もう少し努力していれば、彼は試験に受かっていただろうに。（1語不要）',c:['if','more','little','a','effort','with'],r:['with','a','little','more','effort'],w:'with A「Aがあれば［あったら］」。without A の反対で、if 節の代わりになります。if の後には S ＋ V が必要なので、if が余ります。'},
+{id:'k27',s:'I wrote to my parents; ___ they would have worried about me.',o:['if','likewise','otherwise','therefore'],a:3,j:'私は両親に手紙を書いた。そうしなければ、両親は私のことを心配しただろう。',w:'otherwise「そうでなければ」。前の事実の反対を仮定します。ここでは if I had not written to them の意味です。'},
+{id:'k28',s:'A ___ the trouble.',d:'注意深いセールスパーソンなら、そんなもめごとは避けることができただろう。',c:['salesperson','avoided','careful','have','could'],r:['careful','salesperson','could','have','avoided'],w:'主語に「〜だったら」の意味が含まれています。could have ＋過去分詞があるのに if 節がないときは、主語に仮定が隠れていないかを考えます。'},
+{id:'k29',s:'To see us walking together, they would take you for my sister.<br>＝ If ___ us walking together, they would take you for my sister.',o:['they have seen','they saw','they would see','they will see'],a:2,j:'私たちがいっしょに歩いているのを見れば、彼らはあなたを私の姉［妹］だと思うだろう。',w:'不定詞 To see 〜 が「〜を見れば」という仮定を表します。主節が would take なので、if 節にすると過去形です。take A for B「AをBだと思い違いする」。'},
+{id:'k30',s:'“I didn’t go to class yesterday because my car broke down.”<br>“You ___ mine. I wasn’t using it.”',o:['could borrow','could have borrowed','may borrow','may have borrowed'],a:2,j:'「車が故障して、昨日は授業に行けなかったんだ」「私のを借りればよかったのに。使っていなかったから」',w:'could have ＋過去分詞「〜しようと思えばできたのに（しなかった）」。if 節がなくても、過去の事実に反することを表しています。'}],
+p:[['with A ／ without A','Aがあれば ／ Aがなければ'],['otherwise','そうでなければ'],['主語','A wise man would 〜「賢い人なら〜だろう」'],['不定詞','To hear him speak, 〜「彼が話すのを聞けば〜」'],['could have ＋過去分詞','〜できたのに（しなかった）']],m:'if がないのに would や could have を見たら、仮定がどこに隠れているかを探す。'},
+{t:'仮定法現在（要求・提案の that 節）',q:[
+{id:'k628-24',s:'They demanded that the company ___ them more.',o:['to pay','pay','pays','paid'],a:2,j:'彼らは会社に、もっと賃金を払うように要求した。',w:'demand「要求する」に続く that 節では、主語が3人称単数でも、主節が過去でも、動詞は原形です。これを仮定法現在と言います。should pay とすることもできます。'},
+{id:'k628-25',s:'The manager suggested ___ with him to the airport.',o:['me that I go','that I go','me to go','on my going'],a:2,j:'支配人は、私がいっしょに空港へ行くことを提案した。',w:'suggest は「suggest that S (should) 原形」の形で使います。「suggest 人 to do」とは言いません。「人に」を入れるなら suggest to me that 〜 です。'},
+{id:'kc1',s:'The doctor recommends that my father ___ alcohol for a while.',o:['not drink','not to drink','will not drink','not drinking'],a:1,j:'医師は、父がしばらくお酒を飲まないように勧めている。',w:'仮定法現在の否定は「not ＋原形」です。doesn’t や won’t は使いません。should を入れるなら should not drink となります。'},
+{id:'kc2',s:'His pale face suggests that he ___ ill.',o:['be','is','were','being'],a:2,j:'顔色が青いので、彼は具合が悪いのだとわかる。',w:'この suggest は「提案する」ではなく「示す、それとなく伝える」です。事実を述べているので、原形ではなくふつうの現在形にします。insist も「（事実だと）言い張る」の意味なら同じです。'}],
+rel:[[31,'essential that … be','必要・重要を表す形容詞の後']],
+p:[['V that S (should) 原形','demand, insist, order, propose, recommend, request, require, suggest'],['It is 形容詞 that S (should) 原形','necessary, essential, important'],['否定','that S (should) not 原形'],['原形にしないとき','suggest「示す」, insist「（事実だと）言い張る」']],m:'要求・提案・命令は「まだ実現していないこと」だから原形。事実なら、ふつうの時制。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='kateihou-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:q.fl?.[k]?`<span style="flex-basis:100%"></span><label class="en">${q.fl[k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" class="${D&&st.r===0&&!q.f[k].some(a=>norm(a)===norm((st.v||[])[k]))?'ng':''}" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+const REL='hojodoushi.html';
+const rel=g=>`<div class="ex rel"><p><b>関連問題があります。</b>次の形は、問題集「<a href="${REL}" target="_blank" rel="noopener">第4章 法助動詞</a>」で練習します。重複を避けるため、ここには問題を載せていません。</p><ul>${g.rel.map(x=>`<li><b>${x[0]}番</b><span class="en" lang="en">${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3>${g.rel?`<p class="key" style="margin:0">関連問題：第4章の${g.rel.map(x=>x[0]).join('・')}番</p>`:''}<div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
