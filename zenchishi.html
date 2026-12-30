@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第16章 前置詞 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第16章</small>前置詞 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+input.ng{background:var(--mark)}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.rel{margin-left:0}.rel a{color:var(--rose);font-weight:700}.rel ul{list-style:none;margin:8px 0 0;padding:0}.rel li{display:grid;grid-template-columns:6.6em minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'時を表す at・on・in',q:[
+{id:'z325',s:'We ___ morning.',d:'私たちは朝7時に朝食をとる。',c:['breakfast','have','in','at','seven','the'],r:['have','breakfast','at','seven','in','the'],w:'時刻は at、「午前中に」は in the morning。小さい単位（時刻）から大きい単位（朝）の順に並べます。at は時の一点、in は幅のある時間を表します。'},
+{id:'z387',s:'He started for London ___ the morning of the seventh.',o:['in','on','to','at'],a:2,j:'7日の午前中に、彼はロンドンに向かって出発した。',w:'ふつうは in the morning ですが、「7日の」と特定の日の朝なので on を使います。on Friday night、on a cold morning も同じです。'},
+{id:'zc-next',e:1,s:'We are going to have a farewell party for Ms. Brown {on next Friday|next Friday}.',f:[['on next friday','on next','on'],['next friday','next']],j:'今度の金曜日に、ブラウン先生の送別会を開く予定です。',w:'next, last, this, every, tomorrow などが付いた時の語句は、前置詞なしで副詞の働きをします。on Friday と next Friday を混ぜないこと。'},
+{id:'z390',s:'I will go now and will be back ___ about an hour.',o:['in','within','by','on'],a:1,j:'今から出かけて、1時間ほどで戻ってきます。',w:'in ＋期間は「（今から）〜後に、〜たって」。about an hour「だいたい1時間」という長さの後なので in です。日本語につられて after を使わないようにしましょう。'},
+{id:'z331',s:'The construction of the building will be completed ___ two months.',o:['within','for','until','among'],a:1,j:'そのビルの建築工事は、2か月以内に終わるだろう。',w:'within ＋期間「〜以内に」。for two months は「2か月間ずっと」なので、「終わる」という1回の出来事とは合いません。'},
+{id:'z365',s:'I went skiing for the first time ___ fifteen years.',o:['before','in','during','of'],a:2,j:'私は15年ぶりにスキーに行った。',w:'for the first time in 〜 years「〜年ぶりに」。the heaviest snowfall in twenty years「ここ20年で最もひどい雪」のように、最上級ともよく使います。'}],
+p:[['at','時刻・一点（at seven, at noon, at night）'],['on','日・曜日・特定の日の朝や夜（on the morning of 〜）'],['in','月・季節・年・午前や午後（in April, in the morning）'],['in ＋期間 ／ within ＋期間','〜後に ／ 〜以内に'],['next, last, this, every 〜','前置詞は付けない'],['for the first time in 〜 years','〜年ぶりに']],m:'一点は at、日が決まれば on、幅があれば in。next や last が付いたら前置詞なし。'},
+{t:'期間と期限',q:[
+{id:'z391',s:'Fred is a friend I’ve known ___ ten years.',o:['since','of','during','for'],a:4,j:'フレッドは、私の10年来の友だちです。',w:'for ＋期間の長さ（ten years）、since ＋始まりの時（2016, last year）。during の後には、the summer のような「特定の期間」が来て、数字の付いた長さは来ません。'},
+{id:'z392',s:'While I was in the hospital, I learned how important it is to be patient.<br>＝ ___ ___ stay in the hospital, I learned how important it is to be patient.',f:[['During'],['my']],j:'入院をしていた間に、私は忍耐強いことがいかに大切かを学んだ。',w:'while は接続詞で S V が続き、during は前置詞で名詞が続きます。stay はここでは名詞「滞在」なので、だれの滞在かを示す my が必要です。'},
+{id:'z393',s:'“How long did you wait?” “___ six o’clock.”',o:['For','On','Until','By'],a:3,j:'「どのくらい待った？」「6時までだよ」',w:'until [till]「〜までずっと」。How long 〜 ? に答えて、待つという状態が6時まで続いたことを表します。'},
+{id:'z394',s:'Please finish the essay ___ the end of the class.',o:['by','during','until','while'],a:1,j:'授業が終わるまでに、その作文を書き終えてください。',w:'by「〜までに」は期限を表します。finish「終える」は続かない動作なので until とは合いません。前の問題と比べて覚えましょう。'},
+{id:'zc-time',s:'If you leave right now, you will be ___ for the last train.',o:['in time','on time','at times','by the time'],a:1,j:'今すぐ出れば、終電に間に合うでしょう。',w:'in time for 〜「〜に間に合って」。on time は「時間どおりに」（The train arrived on time.）、at times は「ときどき」です。'}],
+p:[['for ＋期間の長さ','for ten years'],['during ＋特定の期間','during my stay, during the summer'],['until ／ by','〜までずっと（続く）／ 〜までに（期限）'],['in time (for 〜) ／ on time','間に合って ／ 時間どおりに']],m:'続く動作（wait, stay）は until、1回で終わる動作（finish, come）は by。'},
+{t:'場所・位置・方向',q:[
+{id:'z327',s:'His house is almost ___ the top of the hill.',o:['to','for','at','with'],a:3,j:'彼の家は、ほぼ丘のてっぺんに建っている。',w:'at は、広がりを考えない「地点」を表します。at the corner「角に」、at the bus stop「バス停で」も同じです。'},
+{id:'z329',s:'A fly is ___ the ceiling and she is trying to hit it.',o:['in','on','at','to'],a:2,j:'1匹のハエが天井にとまっていて、彼女はそれをたたこうとしている。',w:'on は「上に」ではなく「接触して」。天井の下側でも、壁の側面（posters on the wall）でも、くっついていれば on です。'},
+{id:'z363',s:'I went fishing ___ the river.',o:['to','in','for','of'],a:2,j:'私は川に釣りに行った。',w:'go fishing の後の場所は、「釣りをする場所」と考えて in the river とします。日本語の「川に」につられて to を選ばないこと。go shopping at [in] 〜、go skating on the lake も同じ考え方です。'},
+{id:'z336',s:'There was a full moon ___ the mountain.',o:['of','on','above','out'],a:3,j:'山の上に満月が出ていた。',w:'above は、離れて「〜より高い所に」。反対は below です。over は「真上に、おおうように、越えて」、反対は under「真下に」です。'},
+{id:'z337',s:'This cafe is popular ___ local residents as well as visitors.',o:['between','among','in','to'],a:2,j:'このカフェは、観光客だけでなく地元住民の間でも人気がある。',w:'among は、3つ［3人］以上のまとまりの「間で」。後ろには複数名詞が来ます。between は次の問題のように、個々の間を考えるときに使います。'},
+{id:'z338',s:'There is no connection ___ the two incidents.',o:['for','among','between','in'],a:3,j:'その2つの事件には何の関連性もない。',w:'2つの間は between。between A and B の形でもよく使います（between five and ten degrees「5度から10度の間」）。'},
+{id:'z364',s:'They were close to home now, but David turned ___ the opposite direction.',o:['of','at','in','to'],a:3,j:'彼らはもう家の近くまで来ていたが、デイビッドは反対方向に曲がった。',w:'「〜の方向に」は in the direction。to は使いません。The sun rises in the east. の in も、方角を表す同じ使い方です。'}],
+p:[['at ／ in ／ on','地点 ／ 〜の中 ／ 〜に接触して'],['above ⇔ below','〜より高い所に ⇔ 低い所に'],['over ⇔ under','真上に、越えて ⇔ 真下に'],['between ／ among','2つの間 ／ 3つ以上の間'],['in 〜 direction','〜の方向に'],['go 〜ing ＋ in [at, on] 場所','to は使わない']],m:'on は「接触」、in は「中」、at は「点」。方向は in。'},
+{t:'手段・道具・単位・差',q:[
+{id:'z346',s:'You can contact me ___ e-mail.',o:['under','of','by','for'],a:3,j:'私とはメールで連絡がとれます。',w:'by ＋無冠詞の名詞で、通信や交通の手段を表します（by e-mail, by train, by credit card）。'},
+{id:'zc-car',s:'He usually goes to work by train, but he went ___ his own car yesterday.',o:['by','in','with','to'],a:2,j:'彼はふだん電車で通勤しているが、昨日は自分の車で行った。',w:'by が使えるのは by car のように冠詞も所有格も付かないときだけです。his own car と特定の車になると in を使います。電車やバス、自転車なら on the train, on my bike です。'},
+{id:'z347',s:'Please refrain from talking ___ the phone near the priority seats in the train.',o:['on','by','at','of'],a:1,j:'電車内の優先席付近での、携帯電話での通話はお控えください。',w:'「電話で」は on the phone。the が付かないときは by phone です。on television, on the Internet も on を使います。'},
+{id:'z345',s:'The knife to cut the bread ___ was very blunt.',o:['by','into','for','with'],a:4,j:'パンを切るためのナイフは、とても切れ味が悪かった。',w:'cut the bread with the knife「ナイフでパンを切る」の with。手に持って使う道具は with です。something to write with「書くもの」も同じ形です。'},
+{id:'z370',s:'I get paid ___ the hour.',o:['at','for','by','in'],a:3,j:'私は時間給で支払われる。',w:'by the ＋単位「〜単位で、〜ぎめで」。sell meat by the kilo「キロ単位で売る」、by the acre「1エーカー単位で」のように、the が必要です。'},
+{id:'z400',s:'She is three years older than Jane.<br>＝ She is older than Jane ___ three years.',f:[['by']],j:'彼女はジェーンよりも3歳年上です。',w:'by は「差」を表します。win by one point「1点差で勝つ」、increase by 10 percent「10パーセント増える」もよく出ます。'},
+{id:'zc-speed',s:'The train was running ___ a speed of 200 kilometers an hour.',o:['in','with','at','by'],a:3,j:'その列車は時速200キロで走っていた。',w:'速度・温度・値段など、目盛りの上の一点を指すときは at（at a speed of 〜, at 100 degrees, at a low price）。金額と引きかえに買うなら for（I bought it for ten dollars.）です。'},
+{id:'zc-made',s:'Wine is made ___ grapes.',o:['of','from','into','by'],a:2,j:'ワインはブドウから作られる。',w:'原料の形や性質が変わるときは from、材料が見てわかるときは of（This desk is made of wood.）。向きを逆にすると Grapes are made into wine. になります。'}],
+p:[['by ＋無冠詞の名詞','手段（by car, by e-mail）'],['with ＋道具','〜を使って'],['on the phone ／ on TV','電話で ／ テレビで'],['by the ＋単位','〜単位で'],['by ＋数値','〜の差で、〜だけ'],['at ＋速度・温度・値段 ／ for ＋金額','〜で ／ 〜と引きかえに'],['be made of ／ from ／ into','材料 ／ 原料 ／ 製品']],m:'手段は by、道具は with。by の後に the や my が来たら手段ではない。'},
+{t:'with・in・of の大切な使い方',q:[
+{id:'z348',s:'Don’t talk ___ your mouth full.',o:['during','with','when','over'],a:2,j:'口に食べ物をほおばったまま話してはいけません。',w:'with ＋ O ＋形容詞［副詞、前置詞句、分詞］「Oが〜の状態で」。with your coat on「コートを着たまま」、with his arms around her neck「彼女の首に腕を回したまま」も同じ形です。'},
+{id:'z351',s:'The pianist ___ long hair is my girlfriend.',o:['whose','wears','with','has'],a:3,j:'その長い髪のピアニストは、僕のガールフレンドだ。',w:'with 〜「〜を持っている、〜のある」。a room with furniture「家具付きの部屋」も同じです。文の動詞は is なので、wears や has を入れると動詞が2つになってしまいます。'},
+{id:'z352',s:'The ___ to know about you.',d:'あの赤い服の女性が、あなたのことを知りたがっていたよ。',c:['was','woman','in','curious','red'],r:['woman','in','red','was','curious'],w:'in ＋色［衣服］「〜を身に着けた」。体の特徴（long hair, glasses）なら with、服装なら in です。be curious to know「知りたがっている」。'},
+{id:'z403',s:'Mary was admitted ___.',d:'メアリーは胃が痛くなって入院した。',c:['in','hospital','to','a pain','her stomach','with'],r:['to','hospital','with','a pain','in','her stomach'],w:'be admitted to hospital「入院する」。with は症状や病気を（be in bed with a cold「かぜで寝ている」）、in は痛む場所を表します。'},
+{id:'z404',s:'The question is very important.<br>＝ The question is ___ great importance.',f:[['of']],j:'その質問はとても重要です。',w:'of ＋抽象名詞＝形容詞。of importance ＝ important、of use ＝ useful、of value ＝ valuable。great や no で程度を表します（of no use ＝ useless）。'},
+{id:'z405',s:'The wall was so low that they could jump over it ___.',o:['in ease','to ease','of ease','with ease'],a:4,j:'その壁はとても低かったので、彼らは簡単に跳び越えることができた。',w:'with ＋抽象名詞＝副詞。with ease ＝ easily、with care ＝ carefully、with fluency ＝ fluently。前の問題の of と、働きの違いで区別します。'}],
+p:[['with O ＋形容詞・副詞・前置詞句','Oが〜の状態で'],['with ＋特徴 ／ in ＋服・色','〜のある ／ 〜を着た'],['a pain in 〜','〜の痛み'],['of ＋抽象名詞','形容詞の働き（of importance ＝ important）'],['with ＋抽象名詞','副詞の働き（with ease ＝ easily）']],m:'of ＋抽象名詞は形容詞、with ＋抽象名詞は副詞。'},
+{t:'for・to・over・on・from の大切な使い方',q:[
+{id:'z409',s:'Sally is rather tall ___ her age.',o:['at','of','to','for'],a:4,j:'サリーは年齢のわりにはかなり背が高い。',w:'for 〜「〜のわりには」。It is very mild for January.「1月にしては暖かい」のように、予想される基準と比べる使い方です。'},
+{id:'zc-given',s:'___ his age, the old man walks surprisingly fast.',o:['Considering','Consider','Because of','Instead of'],a:1,j:'年齢を考えると、その老人は驚くほど速く歩く。',w:'considering「〜を考えると」は、-ing の形ですが前置詞として使います。given「〜を考慮すると」、concerning [regarding]「〜に関して」、including「〜を含めて」も同じ仲間です。'},
+{id:'z410',s:'___ my surprise, she didn’t come to their wedding party.',o:['At','By','To','With'],a:3,j:'驚いたことに、彼女は彼らの結婚パーティーに来なかった。',w:'to one’s ＋感情の名詞「〜したことに」。to my joy「うれしいことに」、to our disappointment「がっかりしたことに」。to everyone’s satisfaction「みんなが満足するように」もこの仲間です。'},
+{id:'z367',s:'We danced ___ the music.',o:['by','of','in','to'],a:4,j:'私たちは音楽に合わせて踊った。',w:'to 〜「〜に合わせて」。sing to the piano「ピアノに合わせて歌う」も同じです。'},
+{id:'z407',s:'Let’s talk ___ a cup of tea, shall we?',o:['in','at','on','over'],a:4,j:'お茶を飲みながら話しませんか。',w:'over ＋飲食物「〜を飲み［食べ］ながら」。飲み物をはさんで話している様子を思い浮かべると覚えやすくなります。'},
+{id:'z356',s:'All of the audience was impressed by his lecture ___ the early history of Japan.',o:['at','in','on','to'],a:3,j:'聴衆はみな、日本の初期の歴史についての彼の講義に感銘を受けた。',w:'on 〜「〜について」。about より専門的な内容に使い、a book on economics、a report on climate change のように、本や講義、論文の主題を表します。'},
+{id:'z419',s:'___ what I could understand, they convinced the government to back down.',o:['By','As far as','About','From'],a:4,j:'私が理解できたことから判断すると、彼らは政府を説得して譲歩させた。',w:'from 〜「〜から（判断して）」。judging from 〜 と同じ意味です。what I could understand は名詞節なので前置詞の後に置けます。as far as は接続詞なので、what なしで S V が続きます。'}],
+p:[['for 〜','〜のわりには'],['considering ／ given ／ concerning','〜を考えると ／ 〜を考慮すると ／ 〜に関して'],['to one’s ＋感情の名詞','〜したことに'],['to ＋音楽','〜に合わせて'],['over ＋飲食物','〜を飲み［食べ］ながら'],['on ＋主題','〜について（専門的）'],['from 〜','〜から判断して']],m:'「年齢のわりに」は for、「驚いたことに」は to。'},
+{t:'賛否・譲歩・除外・例え',q:[
+{id:'z401',s:'Are you ___ or ___ his proposal?',d:'あなたは彼の提案に賛成ですか、それとも反対ですか。',f:[['for'],['against']],w:'for「〜に賛成して」⇔ against「〜に反対して」。against には「〜に反して」の意味もあります（against the law「法律に違反して」、against my will「私の意志に反して」）。'},
+{id:'z357',s:'___ his efforts, he was not able to pass the examination for a driver’s license.',o:['Despite','Due to','Although','With'],a:1,j:'努力したにもかかわらず、彼は運転免許の試験に合格できなかった。',w:'despite 〜 ＝ in spite of 〜「〜にもかかわらず」。後ろが his efforts と名詞だけなので、接続詞の although は使えません。despite の後に of は付けません。'},
+{id:'z412',s:'He has two other children ___ Alan.',o:['besides','except','without','on'],a:1,j:'彼には、アランのほかにあと2人子どもがいる。',w:'besides 〜「〜のほかにも、〜に加えて」は、アランも含めて数えます。except は「〜を除いて」と取りのぞく語です。s のない beside は「〜のそばに」なので注意しましょう。'},
+{id:'z355',s:'I will eat anything ___ natto.',o:['above','but','despite','for'],a:2,j:'納豆以外は何でも食べます。',w:'前置詞の but「〜以外」＝ except。any, every, no, all の付いた語の後でよく使います。anything but 〜「決して〜ない」、nothing but 〜「〜だけ」もこの but です。'},
+{id:'z422',s:'My doctor always talks to me ___ a teacher talking to a child.',o:['like','resemble','same','similar'],a:1,j:'私のかかりつけの医者は、いつも教師が子どもに話すように私に話す。',w:'前置詞の like「〜のように」。resemble は動詞、same と similar は形容詞なので、ここには入りません。like は「似ているが別のもの」、as は「〜として（実際にそうである）」です。'},
+{id:'z342',s:'___ sharks, whales and dolphins are warm-blooded mammals.',o:['Like','Unlike','Despite their being','Similar to'],a:2,j:'サメとは違い、クジラやイルカは温血の哺乳類だ。',w:'unlike 〜「〜とは違って」は like の反対の前置詞です。サメは哺乳類ではないので、Like と Similar to では内容が誤りになります。'},
+{id:'z343',s:'They designed the new novel ___ colorful scenes.',d:'彼らはその新しい小説を、いきいきとした場面に満ちた子ども向けの本として計画した。',c:['a children’s','with','book','packed','as'],r:['as','a children’s','book','packed','with'],w:'前置詞の as「〜として」。packed with 〜「〜でいっぱいの」が、後ろから book を説明しています。'},
+{id:'z417',s:'The beauty of the sunset was ___ description.',o:['over','beyond','above','across'],a:2,j:'日没の美しさは、言葉では表せないほどだった。',w:'beyond 〜「〜の範囲を超えて」、つまり「〜できない」。beyond recognition「見分けがつかないほど」、beyond me「私には理解できない」もよく出ます。'}],
+rel:[['s',42,'Even though … ／ Despite','接続詞と前置詞の区別'],['h',19,'by no means','「決して〜ない」']],
+p:[['for ⇔ against','賛成 ⇔ 反対'],['despite ＝ in spite of','〜にもかかわらず（後ろは名詞）'],['besides ／ except [but]','〜のほかにも（加える）／ 〜以外（除く）'],['like ⇔ unlike','〜のように ⇔ 〜とは違って'],['as 〜','〜として'],['beyond 〜','〜を超えて、〜できないほど']],m:'besides は足し算、except は引き算。'},
+{t:'体の部分を表す「前置詞＋ the」',q:[
+{id:'z425',s:'A policeman caught me ___ arm.',o:['with an','by the','by an','with the'],a:2,j:'警官が私の腕をつかんだ。',w:'「つかむ」動詞（catch, take, hold, seize）＋人＋ by the ＋体の部分。先に「人」を言い、後から場所を示します。my arm ではなく the arm です。'},
+{id:'z427',s:'The coach encouraged me, ___.',d:'コーチは私の肩を軽くたたきながら、励ましてくれた。（1語不要）',c:['shoulder','tapping','on','the','my','me'],r:['tapping','me','on','the','shoulder'],w:'「触れる、たたく」動詞（pat, tap, hit, touch）＋人＋ on the ＋体の部分。「見つめる」なら look him in the eye [face] です。体の部分には the を使うので、my が余ります。'}],
+p:[['catch [take, hold] 人 by the arm','（人の）腕をつかむ'],['pat [tap, hit] 人 on the shoulder','（人の）肩をたたく'],['look 人 in the eye [face]','（人の）目［顔］をまともに見る']],m:'つかむは by、たたくは on、見るは in。どれも the。'},
+{t:'群前置詞（2語以上で1つの前置詞）',q:[
+{id:'zc-owing',s:'The flight was delayed ___ the heavy snow.',o:['because','owing to','in spite of','instead of'],a:2,j:'大雪のため、その便は遅れた。',w:'owing to ＝ because of ＝ due to「〜のために」。because は接続詞なので、名詞だけは続けられません。よい結果なら thanks to「〜のおかげで」もよく使います。'},
+{id:'zc-instead',s:'He stayed home all day ___ going out with his friends.',o:['instead','instead of','unless','in case'],a:2,j:'彼は友だちと出かけるかわりに、一日中家にいた。',w:'instead of 〜「〜のかわりに、〜しないで」。前置詞の働きなので、後ろの動詞は動名詞になります。of のない instead は「そのかわりに」という副詞です。'},
+{id:'zc-regard',s:'Anyone can join the club, ___ age or experience.',o:['regardless','regardless of','because of','on behalf of'],a:2,j:'年齢や経験に関係なく、だれでもそのクラブに入ることができる。',w:'regardless of 〜「〜に関係なく、〜にかかわらず」。of を忘れないこと。irrespective of も同じ意味です。'},
+{id:'zc-behalf',s:'___ the whole class, I would like to thank you for your help.',o:['On behalf of','In case of','By means of','In favor of'],a:1,j:'クラス全員を代表して、お力添えにお礼を申し上げます。',w:'on behalf of 〜「〜を代表して、〜に代わって」。in case of「〜の場合には」、by means of「〜によって（手段）」、in favor of「〜に賛成して」もまとめて覚えましょう。'},
+{id:'zc-terms',s:'The plan is excellent in ___ of cost, but it will take too much time.',o:['terms','case','spite','favor'],a:1,j:'その計画は費用の点では優れているが、時間がかかりすぎる。',w:'in terms of 〜「〜の点から（見ると）」。長文でも英作文でもよく使う表現です。'}],
+rel:[['k',19,'But for 〜','「〜がなければ」']],
+p:[['because of ＝ owing to ＝ due to ／ thanks to','〜のために ／ 〜のおかげで'],['instead of ／ in addition to','〜のかわりに ／ 〜に加えて'],['regardless of','〜に関係なく'],['on behalf of ／ in favor of','〜を代表して ／ 〜に賛成して'],['in terms of ／ according to','〜の点から ／ 〜によれば、〜に応じて'],['by means of ／ in case of','〜によって（手段）／ 〜の場合には'],['for the sake of ／ at the expense of','〜のために（利益）／ 〜を犠牲にして']],m:'最後の of や to まで含めて1語として覚える。後ろは名詞か動名詞。'},
+{t:'動詞と組む前置詞',q:[
+{id:'zc-rob',s:'Someone robbed the old woman ___ her bag.',o:['from','for','of','with'],a:3,j:'何者かが、その老婦人からバッグを奪った。',w:'rob A of B「AからBを奪う」。of は「切り離す」ことを表します。deprive A of B「AからBを奪う」、cure A of B「AのBを治す」、clear A of B「AからBを取りのぞく」も同じ型です。steal は steal B from A となります。'},
+{id:'zc-provide',s:'The school provides every student ___ a tablet computer.',o:['for','with','of','to'],a:2,j:'その学校は、すべての生徒にタブレット端末を支給している。',w:'provide A with B「AにBを与える」。「人」が先なら with、「物」が先なら provide B for [to] A です。supply A with B、present A with B も同じ型です。'},
+{id:'zc-prevent',s:'The heavy rain prevented us ___ going on a picnic.',o:['to','for','with','from'],a:4,j:'大雨のために、私たちはピクニックに行けなかった。',w:'prevent A from doing「Aが〜するのを妨げる」。keep, stop, prohibit「禁じる」、discourage「思いとどまらせる」も from と組みます。'},
+{id:'zc-remind',s:'This photograph reminds me ___ the summer I spent in Canada.',o:['of','for','on','with'],a:1,j:'この写真を見ると、カナダで過ごした夏を思い出す。',w:'remind A of B「AにBを思い出させる」。inform A of B「AにBを知らせる」、convince A of B「AにBを納得させる」、warn A of B「AにBを警告する」と、「伝える」動詞は of と組みます。'},
+{id:'zc-blame',s:'The manager blamed the driver ___ the accident.',o:['for','of','with','to'],a:1,j:'支配人は、その事故のことで運転手を責めた。',w:'blame A for B「BのことでAを責める」。thank, praise「ほめる」、criticize, punish も for と組み、for は理由を表します。accuse だけは accuse A of B なので注意しましょう。'},
+{id:'zc-attr',s:'She attributes her success ___ hard work.',o:['for','with','to','from'],a:3,j:'彼女は、自分の成功は努力の結果だと考えている。',w:'attribute A to B「AをBのせい［おかげ］だと考える」。A が結果、B が原因です。owe A to B「AはBのおかげだ」も同じ向きです。'}],
+rel:[['d',21,'owe it to 人 that …','「…は人のおかげだ」']],
+p:[['of（奪う・取りのぞく）','rob, deprive, cure, clear A of B'],['of（伝える）','remind, inform, convince, warn A of B'],['with（与える）','provide, supply, present A with B'],['from（妨げる）','prevent, keep, stop A from doing'],['for（理由）','blame, thank, praise, criticize A for B'],['to（原因）','attribute, owe A to B']],m:'動詞の意味ごとに前置詞が決まる。奪う・伝えるは of、与えるは with、妨げるは from。'},
+{t:'形容詞と組む前置詞・前置詞の要らない動詞',q:[
+{id:'zc-familiar',s:'The song is familiar ___ most Japanese people.',o:['with','to','of','for'],a:2,j:'その歌は、たいていの日本人によく知られている。',w:'物 is familiar to 人「（人）によく知られている」、人 is familiar with 物「（物）をよく知っている」。主語が物か人かで前置詞が変わります。'},
+{id:'zc-indep',s:'He has a good job and is now independent ___ his parents.',o:['on','of','with','to'],a:2,j:'彼はよい仕事に就き、今では親から独立している。',w:'independent of 〜「〜から独立した」。反対の dependent は on と組みます（be dependent on 〜「〜に頼っている」）。'},
+{id:'zc-married',s:'She has been married ___ a doctor for ten years.',o:['with','by','of','to'],a:4,j:'彼女は医師と結婚して10年になる。',w:'be married to 〜「〜と結婚している」。日本語の「〜と」につられて with を使わないこと。動詞なら marry a doctor と、前置詞は要りません。'},
+{id:'zc-discuss',e:1,s:'We {discussed about|discussed} the plan for two hours, but we could not reach a conclusion.',f:[['discussed about','about','discussed about the plan','we discussed about'],['discussed','discussed the plan','we discussed']],j:'私たちはその計画について2時間話し合ったが、結論に達することができなかった。',w:'discuss「〜について話し合う」は他動詞なので about は要りません。enter「〜に入る」、reach「〜に着く」、approach「〜に近づく」、mention「〜に言及する」、marry「〜と結婚する」も前置詞なしで使います。'}],
+rel:[['t',15,'interested in','「〜に興味がある」'],['t',18,'satisfied with','「〜に満足している」'],['c',49,'superior to','「〜より優れた」'],['c',50,'prefer A to B','「BよりAが好きだ」']],
+p:[['be familiar to 人 ／ with 物','よく知られている ／ よく知っている'],['be independent of ⇔ dependent on','〜から独立した ⇔ 〜に頼った'],['be responsible for ／ be capable of','〜に責任がある ／ 〜する能力がある'],['be different from ／ be similar to','〜と違う ／ 〜と似ている'],['be absent from ／ be short of','〜を欠席する ／ 〜が不足している'],['前置詞が要らない動詞','discuss, enter, reach, approach, mention, marry, resemble']],m:'日本語の「〜について」「〜に」「〜と」で前置詞を決めない。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='zenchishi-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:q.fl?.[k]?`<span style="flex-basis:100%"></span><label class="en">${q.fl[k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" class="${D&&st.r===0&&!q.f[k].some(a=>norm(a)===norm((st.v||[])[k]))?'ng':''}" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+const REL={s:['第12章','setsuzokushi.html'],h:['第15章','hitei.html'],k:['第5章','kateihou.html'],d:['第10章','daimeishi.html'],t:['第3章','tai.html'],c:['第9章','hikaku.html']};
+const rel=g=>`<div class="ex rel"><p><b>関連問題があります。</b>次の形は、ほかの章で練習します。重複を避けるため、ここには問題を載せていません。</p><ul>${g.rel.map(x=>`<li><a href="${REL[x[0]][1]}" target="_blank" rel="noopener">${REL[x[0]][0]} ${x[1]}番</a><span class="en" lang="en">${x[2]}</span><span>${x[3]}</span></li>`).join('')}</ul></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3>${g.rel?`<p class="key" style="margin:0">関連問題：${g.rel.map(x=>REL[x[0]][0]+x[1]+'番').join('・')}</p>`:''}<div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
