@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第14章 疑問文と語順 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第14章</small>疑問文と語順 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'how ＋形容詞・副詞',q:[
+{id:'c448',s:'___ did you spend your summer vacation?',o:['How','Who','What','Which'],a:1,j:'夏休みはどう過ごしましたか。',w:'spend の目的語（your summer vacation）はそろっているので、足りないのは「どのように」という副詞です。what は名詞の代わりなので入りません。'},
+{id:'a443',s:'“___ do you eat out?” “Twice a month.”',o:['What time','Where','How often','How come'],a:3,j:'「どのくらい外で食事をするの？」「1か月に2回だね」',w:'答えが Twice a month（頻度）なので How often。how many times もほぼ同じ意味です。'},
+{id:'a445',s:'We are supposed to go out for dinner tonight. How ___ can you finish the report?',o:['often','long','much','soon'],a:4,j:'今晩は外で食事をする予定だ。あとどれくらいでレポートを仕上げられる？',w:'how soon は「あとどれくらいで（始まる、終わる）」。how long は、かかる時間や続く長さを尋ねます。'},
+{id:'c452',s:'___ to the lake?',d:'このホテルからその湖まで行くのに、どのくらいかかりますか。',c:['how','hotel','to','it','from','take','this','go','does','long'],r:['how','long','does','it','take','to','go','from','this','hotel'],w:'It takes ＋時間＋ to do「〜するのに（時間が）かかる」の時間を尋ねる形が How long does it take to do 〜? です。'},
+{id:'c449',s:'How ___ these trousers cost?',o:['many do','many are','much are','much do'],a:4,j:'このズボンはいくらですか。',w:'金額は how much。cost は一般動詞なので do を使います。How much are these trousers? なら cost は不要です。'},
+{id:'n45',s:'What is the height of the tower?<br>＝ How ___ is the tower?',f:[['high','tall']],j:'その塔の高さはどれくらいですか。',w:'名詞 height を形容詞に変えて How high [tall] 〜? とします。depth → How deep、width → How wide、length → How long も同じです。'}],
+p:[['how often','頻度「どのくらいの割合で」'],['how long','かかる時間、続く長さ'],['how soon','あとどれくらいで'],['how far','距離'],['how much ／ how many ＋複数名詞','量・金額 ／ 数'],['What is the height of 〜 ?','＝ How high is 〜 ?']],m:'答えを先に想像する。「2回」なら often、「3時間」なら long、「あと3時間で」なら soon。'},
+{t:'間接疑問',q:[
+{id:'a441',s:'I don’t understand ___ you had to do it yourself.',o:['what','which','who','why'],a:4,j:'なぜあなたがそれを自分でしなければならなかったのか、私にはわからない。',w:'後ろの文に do の目的語 it がそろっているので、名詞の代わりをする what, which, who は余ります。副詞の why だけが入ります。'},
+{id:'c456',s:'___ New York for Paris?',d:'トムがいつニューヨークからパリに向けて出発するのか知りませんか。',c:['do','know','when','you','will','Tom','leave'],r:['do','you','know','when','Tom','will','leave'],w:'「知っていますか」は Yes / No で答える疑問文なので、Do you know が先頭です。疑問詞の後ろは「主語＋動詞」の順にします。'},
+{id:'a447',s:'Please tell me ___ from your new apartment to the station.',o:['how long is it','how far is it','how far it is','how long it is'],a:3,j:'あなたの新しいアパートから駅までどのくらいの距離か、教えてください。',w:'距離なので how far、文の途中なので「主語＋動詞」の it is です。2つの条件を順に確かめます。'},
+{id:'c455',s:'Elisabeth would often think about ___ she had been born 100 years ago.',d:'エリザベスは、100年前に生まれていたら人生はどのくらい違っていたかについて、よく考えたものだ。',c:['been','different','her life','how','if','would have'],r:['how','different','her life','would have','been','if'],w:'how と different は離さず、1つのかたまりで前に出します。後ろは仮定法過去完了の「主語＋ would have been」です。'},
+{id:'n71',s:'___ the Williams came from remains a mystery.',d:'ウィリアムズ一家がどこから来たのかは、謎のままだ。',f:[['Where']],w:'疑問詞の節が文の主語になり、動詞は remains です。came from の後ろがないので「どこから」の Where とわかります。'},
+{id:'n78',s:'My wife has her own ideas ___.',d:'妻は、子どもをどう育てるべきかについて、自分なりの考えを持っている。',c:['as','be','brought','children','how','should','to','up'],r:['as','to','how','children','should','be','brought','up'],w:'as to 〜「〜について」。前置詞の後ろにも疑問詞の節を置けます。bring up「育てる」の受け身で should be brought up です。'}],
+p:[['疑問詞＋ S V','文の途中では、ふつうの文の語順'],['if [whether] S V','疑問詞がないとき'],['文の中での働き','主語、目的語、補語、前置詞の目的語になる'],['how ＋形容詞、what ＋名詞','離さず、まとめて前に出す']],m:'文の途中の疑問文は、ふつうの語順に戻す。'},
+{t:'疑問詞＋ do you think 〜 ?',q:[
+{id:'a449',s:'Listen, ___ yesterday?',d:'ねえ、昨日誰が洋子に電話したと思う？',c:['called','do','think','who','Yoko','you'],r:['who','do','you','think','called','Yoko'],w:'「誰だと思う？」には Yes / No で答えられないので、疑問詞が先頭です。who は called の主語なので、後ろにそのまま動詞が続きます。'},
+{id:'n86',s:'How many ___ we need?',d:'砂糖はスプーンに何杯要ると思いますか。',c:['do','of','spoons','sugar','think','you'],r:['spoons','of','sugar','do','you','think'],w:'How many spoons of sugar までが1つの疑問詞のかたまりです。その直後に do you think を入れ、後ろは we need とふつうの語順にします。'}],
+p:[['Do you know ＋疑問詞 〜 ?','Yes / No で答える。Do が先頭'],['疑問詞＋ do you think 〜 ?','具体的な内容で答える。疑問詞が先頭'],['think の仲間','believe, suppose, imagine, guess, say']],m:'Yes / No で答えられるなら Do が先、答えられないなら疑問詞が先。'},
+{t:'what を使う決まった言い方',q:[
+{id:'n49',s:'What does an airship ___ ___?',d:'飛行船って、どんなかっこうをしているの。',f:[['look'],['like']],w:'what は前置詞 like の目的語です。look like は外見、be like は性質や様子を尋ねます。how なら like は不要です（How does it look?）。'},
+{id:'c465',s:'When I decided to go to France, I had no idea ___ to live abroad.',d:'フランスに行くことを決めたときは、まだ海外生活とはどういうものかわからなかった。（1語不要）',c:['like','what','would','was','it','be'],r:['what','it','would','be','like'],w:'What is it like to do?「〜するのはどのようなものか」を文に組み込んだ形です。it は to live abroad を指す形式主語。would の後ろは原形の be なので、was が余ります。'},
+{id:'a457',s:'___?',d:'あなたは彼のことをどう思っていらっしゃるの？（1語不要）',c:['of','do','him','think','you','what','how'],r:['what','do','you','think','of','him'],w:'think の目的語を尋ねるので what を使います。日本語の「どう」につられて how を選ばないこと。How do you feel about 〜? なら how です。'},
+{id:'c467',s:'I ___ for me.',d:'母が買ってくれたマフラーはどうなったのだろうか。',c:['become','bought','has','mother','my','of','scarf','the','what','wonder'],r:['wonder','what','has','become','of','the','scarf','my','mother','bought'],w:'What has become of 〜?「〜はどうなったのか」。what が主語なので、間接疑問でも語順は変わりません。my mother bought は the scarf を修飾します。'},
+{id:'c469',s:'___ did you come here today for?',o:['What','Why','When','Where'],a:1,j:'今日は何のためにこちらに来たのですか。',w:'文末の for が決め手です。What 〜 for? で「何のために」。why 1語と同じ意味になるので、Why 〜 for? とは言いません。'},
+{id:'n46',s:'Why do you think that way?<br>＝ ___ makes you think that way?',f:[['What']],j:'なぜそう考えるのですか。',w:'What makes you do 〜?「何があなたに〜させるのか」＝「なぜ〜するのか」。what が主語なので do は使いません。'},
+{id:'n52',s:'___?',d:'その薬は人間にどんな作用を及ぼすのですか。',c:['have','a','effect','person','the','what','medicine','on','does'],r:['what','effect','does','the','medicine','have','on','a','person'],w:'what ＋名詞「どんな〜」をまとめて前に出します。have an effect on 〜「〜に影響を及ぼす」の effect が what と一緒に移動した形です。'},
+{id:'n80',s:'I heard a terrible voice in her room and went to see what it was all ___.',o:['about','around','out','through'],a:1,j:'彼女の部屋でひどい声がしたので、いったい何事かと見に行った。',w:'what it is all about「いったいどういうことなのか」。What is it all about? を間接疑問にした形です。'}],
+p:[['What is S like? ／ What does S look like?','Sはどのようなものか ／ どんな外見か'],['What is it like to do?','〜するのはどのようなものか'],['What do you think of [about] 〜 ?','〜をどう思うか'],['What has become of 〜 ?','〜はどうなったか'],['What 〜 for? ／ What makes you do 〜 ?','何のために ／ なぜ〜するのか']],m:'文末に like, for, of が残っていたら、what を考える。'},
+{t:'why・where・who・which',q:[
+{id:'a459',s:'How come ___ bring your wife?',o:['did you','did you not','didn’t you','you didn’t'],a:4,j:'どうして奥さんを連れてこなかったの？',w:'How come S V?「なぜ〜か」。How did it come about that 〜 を短くした形なので、後ろは「主語＋動詞」の順です。'},
+{id:'n55',s:'Oh, ___?',d:'10時5分のバスを待っていて、もう10時40分です。あなたは怒って言います。',c:['time','why','never','this','on','is','bus'],r:['why','is','this','bus','never','on','time'],j:'まったく、どうしてこのバスは時間どおりに来たことがないんだ。',w:'Why の後ろは「be 動詞＋主語」。never は主語の後ろに残ります。on time「時間どおりに」。'},
+{id:'a455',s:'“Where ___ you come from?” “Oh, I’m English.”',o:['did','have','do','are'],a:3,j:'「お国はどちらですか」「ああ、私はイギリス人です」',w:'出身は変わらない事実なので、現在形で尋ねます。did だと「（ここへ来る前に）どこから来たのか」という意味になります。'},
+{id:'n54',s:'Where ___ shop? Can you draw me a map?',d:'その有名なコーヒー店は正確にはどこですか。地図を書いて下さい。',c:['famous','the','coffee','exactly','is'],r:['exactly','is','the','famous','coffee'],w:'exactly は疑問詞の直後に置いて「正確には」と強めます。Where on earth 〜?「いったいどこ」も同じ位置です。'},
+{id:'n44',s:'___ are you to talk to me like that?',o:['Why','Who','How','When'],a:2,j:'私に向かってそんな口をきくなんて、何様のつもりだ。',w:'Who are you to do 〜? は「〜するとは、あなたは何者なのか」と相手を非難する言い方です。'},
+{id:'n53',s:'___ way is the wind blowing?',o:['How','What','Where','Which'],a:4,j:'風はどちらの方向に吹いていますか。',w:'方向のように、限られた選択肢から選ぶときは which ＋名詞。how や where は、名詞 way を直接修飾できません。'}],
+p:[['How come S V ?','なぜ〜か。語順はふつうの文'],['Where do you come from?','ご出身はどちらですか。現在形'],['疑問詞＋ exactly ／ on earth','正確には ／ いったい'],['Who are you to do 〜 ?','〜するとは何様か'],['which ／ what','限られた中から選ぶ ／ 限定なし']],m:'Why は疑問文の語順、How come はふつうの語順。'},
+{t:'提案する疑問文',q:[
+{id:'a461',s:'Why ___ once in a while?',d:'たまにはご両親に電話をしたらどう？',c:['a call','don’t','give','you','your parents'],r:['don’t','you','give','your parents','a call'],w:'Why don’t you do 〜?「〜したらどうですか」。相手への提案です。一緒にするなら Why don’t we do 〜? を使います。give ＋人＋ a call「（人）に電話をする」。'},
+{id:'c472',s:'It’s time for another meeting. What ___ about this matter again tomorrow?',o:['for talking','about talking','talking','to talk'],a:2,j:'そろそろ別の会議の時間だ。明日もう一度この件について話し合わないか。',w:'What about doing 〜?「〜するのはどうですか」。about は前置詞なので動名詞が続きます。How about doing 〜? も同じです。'}],
+p:[['Why don’t you do 〜 ?','〜したらどうですか（相手がする）'],['Why don’t we do 〜 ?','〜しませんか（一緒にする）'],['What [How] about doing 〜 ?','〜するのはどうですか'],['What do you say to doing 〜 ?','〜しませんか。to は前置詞']],m:'you なら相手、we なら一緒に。about と say to の後ろは -ing。'},
+{t:'反語（答えを求めない疑問文）',q:[
+{id:'n64',s:'Who would have thought of such a plan?<br>＝ ___ would have thought of such a plan.',o:['Anybody','Everybody','Nobody','Somebody'],a:3,j:'そんな計画を誰が思いついただろうか（誰も思いつかなかっただろう）。',w:'形は疑問文でも、答えを求めずに反対の内容を強く言う文です。肯定の反語は否定の意味になります。Who knows? ＝ Nobody knows.'},
+{id:'n63',s:'More money? ___ I give you 10,000 yen a week ago?',d:'金がほしいって。先週1万円あげたでしょう。',f:[['Didn’t','Did not']],w:'否定の疑問文は「〜したではないか」という強い肯定になります。a week ago があるので過去形の Didn’t です。'},
+{id:'n65',s:'___ can you tell an American from an Englishman?',d:'アメリカ人とイギリス人の区別なんかつきっこないよ。',f:[['How']],w:'「どうやって区別できるのか」＝「区別できない」。How can you 〜? は、不可能だという意味や非難を表します。tell A from B「AとBを区別する」。'},
+{id:'a465',s:'___ other people’s failures?',d:'他人の失敗のことを話して何になるというのですか。',c:['is','of','about','the','talking','what','use'],r:['what','is','the','use','of','talking','about'],w:'What is the use of doing 〜?「〜して何の役に立つのか」＝ It is no use doing 〜.「〜しても無駄だ」。'}],
+p:[['Who knows? ／ Who cares?','誰も知らない ／ 誰も気にしない'],['Didn’t I tell you?','言ったではないか'],['What is the use of doing?','〜しても無駄だ'],['How can you 〜 ?','〜できるはずがない ／ よく〜できるものだ']],m:'反語は裏返して読む。肯定なら「〜ない」、否定なら「〜だ」。'},
+{t:'付加疑問',q:[
+{id:'a452',s:'He has kept his promise to come to the party, ___?',o:['hasn’t he','didn’t he','did he','has he'],a:1,j:'彼は、パーティーに来るという約束を守ったのですよね。',w:'肯定文には否定の付加疑問を付けます。この has は現在完了の助動詞なので、hasn’t をそのまま使います。'},
+{id:'a450',s:'Some people don’t have any place to sleep, ___ they?',o:['are','do','don’t','will'],a:2,j:'寝る所がない人もいるのですよね。',w:'否定文には肯定の付加疑問です。have は「持っている」という一般動詞なので、don’t に合わせて do を使います。'},
+{id:'n69',s:'I suppose you haven’t heard from John since he left, ___ ___?',d:'ジョンからは別れたっきり便りがないだろう。',f:[['have'],['you']],w:'I suppose [think] 〜 の文では、主節ではなく that 節の中身に合わせます。you haven’t なので have you です。'},
+{id:'c460',s:'What he said is difficult to understand, ___?',o:['isn’t it','wasn’t it','didn’t he','doesn’t he'],a:1,j:'彼の言ったことは理解しにくいですよね。',w:'主語は he ではなく What he said という節なので it で受けます。文全体の動詞は is です。'},
+{id:'c462',s:'There is a big dog in your garden, ___?',o:['aren’t they','isn’t it','don’t you','isn’t there'],a:4,j:'あなたの家の庭には、大きな犬がいますよね。',w:'There is 〜 の文は、there を主語のように使って isn’t there? とします。'},
+{id:'a453',s:'Please say hello to your family for me, ___ you?',o:['do','don’t','won’t','have'],a:3,j:'ご家族の皆さんによろしくお伝えくださいね。',w:'命令文には will you? か won’t you? を付けます。否定の命令文 Don’t 〜 には will you? だけです。'},
+{id:'a454',s:'Let’s have lunch at the Italian restaurant, ___?',o:['don’t you','will we','will you','shall we'],a:4,j:'イタリア料理店でランチを食べようよ。',w:'Let’s 〜 には shall we? を付けます。応じるときは Yes, let’s. です。'}],
+p:[['肯定文, 否定形？ ／ 否定文, 肯定形？','主語は代名詞にする'],['I think [suppose] (that) S V','that 節に合わせる'],['節や to do が主語','it で受ける'],['There is 〜','isn’t there?'],['命令文 ／ Let’s 〜','will [won’t] you? ／ shall we?']],m:'本当の主語と動詞を見つけて、肯定と否定を逆にする。'},
+{t:'疑問文への答え方',q:[
+{id:'c458',s:'“Didn’t you go there to see her yesterday?” “___ I met her there and we went to the party together.”',o:['No, I didn’t.','No, I did.','Yes, I didn’t.','Yes, I did.'],a:4,j:'「昨日、彼女に会いにそこへ行かなかったのですか」「いや、行きました。そこで会って、一緒にパーティーに出かけました」',w:'日本語の「はい・いいえ」と逆になります。質問の形に関係なく、行ったなら Yes、行かなかったなら No です。'},
+{id:'n43',s:'“Do you mind if I smoke?” “___”',o:['Not at all. Go right ahead.','No, I don’t agree with you.','Oh, don’t mention it. It’s nothing.','No, neither do I.'],a:1,j:'「タバコを吸ってもかまいませんか」「かまいませんよ。どうぞ」',w:'mind は「いやだと思う」なので、許可するときは否定で答えます。Of course not. や Certainly not. も同じ。don’t mention it は、お礼への返事です。'},
+{id:'n40',s:'“Did you like the film?” “___ I was rather disappointed.”',o:['I don’t like films.','Not particularly.','It’s all the same.','That’s right.','More or less.','You are welcome.'],a:2,j:'「映画は気に入りましたか」「特には。どちらかというとがっかりしました」',w:'後ろの「がっかりした」に合う返事を選びます。Not particularly.「それほどでも」。More or less. は「まあだいたい」と肯定に近い返事です。'}],
+p:[['否定疑問文への答え','内容が肯定なら Yes、否定なら No'],['Do you mind if 〜 ? に「どうぞ」','Not at all. ／ Of course not. ／ No, go ahead.'],['Not particularly. ／ Not really.','それほどでもない']],m:'「行ったか、行かなかったか」だけで Yes / No を決める。'},
+{t:'倒置',q:[
+{id:'a466',s:'Never ___ such an interesting novel.',o:['have I read','have read I','I have read','read I have'],a:1,j:'こんなにおもしろい小説は、今まで読んだことがない。',w:'never, seldom, rarely などの否定の副詞が文頭に出ると、後ろは疑問文と同じ語順になります。at no time「一度も〜ない」のような語句でも同じです。'},
+{id:'c495',s:'___ he would lose the game.',d:'我々は、彼がその試合に負けるなどとは思ってもみなかった。（1語不要）',c:['think','did','that','little','we','no'],r:['little','did','we','think','that'],w:'Little did S think [dream, imagine] 〜「〜とは夢にも思わなかった」。文頭の little は「まったく〜ない」という強い否定です。'},
+{id:'a468',s:'Not only ___ also sick when I met her last time.',o:['Elizabeth was tired but she was','Elizabeth was tired but was she','was Elizabeth tired but she was','was Elizabeth tired but was she'],a:3,j:'前回会ったとき、エリザベスは疲れていただけでなく、病気でもあった。',w:'倒置が起こるのは not only の直後だけで、but の後ろはふつうの語順です。'},
+{id:'a469',s:'Only after a close re-examination of the material from Mars ___ possible water flows.',o:['did the research staff at NASA discover','the research staff at NASA did discover','the research staff at NASA discovered','was the research staff at NASA discovered'],a:1,j:'火星の物質を詳しく再検査して初めて、NASAの研究者たちは水流の可能性があるものを発見した。',w:'「only ＋時や場所の語句」が文頭に出ると、主節が倒置になります。only の語句が Mars までと長いので、どこから主節かを見きわめます。'},
+{id:'x3',s:'It was not until I had children of my own that I began to understand what she had meant.<br>＝ Not until I had children of my own ___ ___ ___ to understand what she had meant.',f:[['did'],['I'],['begin']],j:'自分の子どもを持って初めて、私は彼女の言いたかったことがわかり始めた。',w:'Not until 〜 が文頭に出ると、倒置になるのは until の節ではなく主節です。過去形 began は did I begin に分かれます。'},
+{id:'x1',s:'I had hardly checked in at the hotel when he called me.<br>＝ Hardly ___ I ___ in at the hotel when he called me.',f:[['had'],['checked']],j:'ホテルにチェックインするとすぐに、彼が電話をかけてきた。',w:'Hardly had S done 〜 when …「〜するとすぐに…」。過去完了の had が主語の前に出ます。No sooner had S done 〜 than … も同じ形です。'},
+{id:'x2',s:'If the Earth’s orbit should become unusable, this would threaten our ability to monitor weather.<br>＝ ___ the Earth’s orbit ___ unusable, this would threaten our ability to monitor weather.',f:[['Should'],['become']],j:'万一、地球の軌道が使えなくなれば、天気を観測する能力が脅かされるだろう。',w:'仮定法では if を省き、should, were, had を主語の前に出せます。疑問文に見えても、最後が「?」でなくコンマで続いていれば条件の意味です。'},
+{id:'c508',s:'Among the audience ___ the President and her daughter.',o:['being','having been','was','were'],a:4,j:'観客の中には、大統領とその娘がいた。',w:'場所の語句＋動詞＋主語の倒置です。主語は後ろの the President and her daughter で2人なので were。この倒置では did を使いません。'},
+{id:'a478',s:'___ it ever so humble, there is no place like home.',o:['Be','Have','Let','Make'],a:1,j:'どんなにみすぼらしくても、わが家にまさる場所はない。',w:'原形の be を主語の前に出して「たとえ〜でも」という譲歩を表す古い形です。However humble it may be と同じ意味になります。'}],
+p:[['Never, Little, At no time ＋疑問文の語順','否定の語句が文頭'],['Only ＋時・場所の語句＋疑問文の語順','〜して初めて'],['Not only V S but (also) S V','but の後ろはふつうの語順'],['Not until 〜 ／ Hardly had S done 〜 when …','主節を倒置 ／ 〜するとすぐに'],['否定文, nor V S','〜もまた…ない（問題は第12章 接続詞の3番）'],['Should [Were, Had] S 〜','if の省略'],['場所の語句＋ V ＋ S','did は使わない。動詞は後ろの主語に合わせる']],m:'文頭に否定か only があれば、疑問文の語順を疑う。'},
+{t:'「〜もまた」の So と Neither',q:[
+{id:'c502',s:'As fuel prices rose, bus companies raised their fares and ___.',o:['so did the airlines','neither did the airlines','so the airlines have done','neither the airlines did'],a:1,j:'燃料の価格が上がったので、バス会社は運賃を値上げし、航空会社も値上げした。',w:'肯定文を受けて So V S「Sもまたそうだ」。raised が一般動詞の過去形なので did を使います。So S V の順だと「確かにそのとおり」という別の意味になります。'},
+{id:'c500',s:'“I haven’t been here before.” “Is that so? ___.”',o:['I haven’t neither','Nor I haven’t','I neither did','Neither have I'],a:4,j:'「ここには今まで来たことがない」「そうですか。私もありません」',w:'否定文を受けて Neither [Nor] V S「Sもまた〜ない」。neither がすでに否定なので not を重ねません。haven’t に合わせて have を使います。'}],
+p:[['So V S','肯定文を受けて「Sもまたそうだ」'],['Neither V S ／ Nor V S','否定文を受けて「Sもまた〜ない」'],['So S V','「確かにそのとおりだ」'],['V の部分','前の文の be 動詞・助動詞・do に合わせる']],m:'肯定は So、否定は Neither。後ろはひっくり返す。'},
+{t:'語順に注意する表現',q:[
+{id:'a474',s:'She was ___ student that all the teachers admired her.',o:['so bright','so bright a','too bright','too bright a'],a:2,j:'彼女はとても頭のよい生徒だったので、先生はみな感心した。',w:'so ＋形容詞＋ a ＋名詞の語順です。後ろの that 〜 と組んで「とても…なので〜」。too も同じ語順で、too bright a student。such なら such a bright student です。'},
+{id:'c504',s:'Chopin ___ a composer.',d:'ショパンは優れた作曲家であり、同時にすぐれたピアニストでもあった。',c:['as','a','good','as','pianist','was'],r:['was','as','good','a','pianist','as'],w:'1つ目の as は副詞なので、so や too と同じく as ＋形容詞＋ a ＋名詞の語順になります。'},
+{id:'a476',s:'I have never read ___.',o:['such an interesting book','such interesting a book','a such interesting book','such a book interesting'],a:1,j:'こんなにおもしろい本は読んだことがない。',w:'such は such ＋ a ＋形容詞＋名詞の語順です。what a 〜 と同じ並びと覚えます。so なら so interesting a book です。'},
+{id:'a477',s:'She leaves her toys all over the floor and I have to pick ___.',o:['them up','themselves up','up them','up themselves'],a:1,j:'彼女はおもちゃを床一面に散らかしっぱなしにするので、私が拾わなければならない。',w:'「動詞＋副詞」の熟語では、代名詞の目的語を必ず間に入れます。名詞なら pick up the toys、pick the toys up のどちらも正しい形です。'},
+{id:'a479',s:'Julie was born ___ ___ ___ the Sydney Olympics took place.',d:'ジュリーは、シドニー五輪の2年後に生まれた。',f:[['two','2'],['years'],['after']],w:'「どれだけ」を表す語句は、after や before の直前に置きます。two years after 〜「〜の2年後に」。'}],
+p:[['so, as, too, how ＋形容詞＋ a ＋名詞','so bright a student'],['such, what ＋ a ＋形容詞＋名詞','such a bright student'],['動詞＋代名詞＋副詞','pick them up ／ put it on ／ turn it off'],['数量＋ after [before] 〜','two years after 〜']],m:'so・as・too・how は形容詞を引き寄せる。such と what は a が先。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='gimon-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3><div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
