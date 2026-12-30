@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3章 態 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第3章</small>態 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+input.ng{background:var(--mark)}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.rel{margin-left:0}.rel a{color:var(--rose);font-weight:700}.rel ul{list-style:none;margin:8px 0 0;padding:0}.rel li{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'受動態の基本と文型',q:[
+{id:'v30',s:'“This temple is beautiful. How old is it?”<br>“It ___ in 1343.”',o:['was built','built','was building','build'],a:1,j:'「このお寺は美しいですね。どのくらい古いのですか」「1343年に建てられました」',w:'主語 It（寺）は「建てられた」側なので受動態。in 1343 は過去の一時点なので過去形です。建てた人がわからないので by 〜 は付けません。'},
+{id:'v73-2',fl:{0:'(a)',2:'(b)'},s:'My uncle gave me this watch.<br>＝ (a) I ___ ___ this watch by my uncle.<br>＝ (b) This watch ___ ___ ___ me by my uncle.',f:[['was'],['given'],['was'],['given'],['to']],j:'おじが私にこの時計をくれた。',w:'gave は目的語が2つ（me と this watch）あるので、受動態も2通りできます。(a) 人が主語なら、物の this watch はそのまま残ります。(b) 物が主語なら、人の前に to を置くのがふつうです。'},
+{id:'v74-33',s:'He ___ captain of the team by the boys.',o:['has chosen','was chosen','chose','chooses'],a:2,j:'彼は少年たちによって、チームのキャプテンに選ばれた。',w:'The boys chose him captain. の受動態です。補語 captain は、過去分詞の後にそのまま残ります。1人しかいない役職名が補語のときは、the を付けません。'}],
+p:[['be ＋過去分詞（by 〜）','時制は be で表す'],['by 〜 を付けないとき','だれがしたか不明、一般の人、言わなくてもわかる'],['give 人 物','人 is given 物 ／ 物 is given to 人'],['make, choose, keep O C','O is chosen C ／ I was kept awake「眠れなかった」']],m:'目的語が主語に出たら、残った語句は順番どおり過去分詞の後に置く。'},
+{t:'助動詞・完了形・進行形の受動態',q:[
+{id:'v32',e:1,s:'The temperature in the refrigerator {should kept|should be kept} low so that the food there will not go bad.',f:[['should kept','kept','should kept low','kept low'],['should be kept','be kept','should be kept low','be kept low']],j:'中の食べ物が悪くならないように、冷蔵庫の温度は低く保たれるべきだ。',w:'助動詞の後は原形なので「助動詞＋ be ＋過去分詞」です。keep O low の受動態で、low はそのまま残っています。so that S will not 〜「Sが〜しないように」。'},
+{id:'v33',s:'I have to find a policeman as soon as possible because my bag ___.',o:['has been stealing','has been stolen','has stolen','was being stolen'],a:2,j:'かばんを盗まれたので、できるだけ早く警察官を見つけなければならない。',w:'かばんは「盗まれた」側で、その結果が今に及んでいるので現在完了の受動態 has been stolen です。was being stolen は「盗まれている最中だった」となり、前半と合いません。'},
+{id:'v34',s:'While the presentation ___, the teachers were taking notes.',o:['was being given','has been given','was giving','gave'],a:1,j:'発表が行われている間、先生たちはメモを取っていた。',w:'発表は「行われる」側で、「その最中」なので進行形の受動態 was being given です。give a presentation「発表をする」。'}],
+p:[['助動詞＋ be ＋過去分詞','should be kept ／ will be held ／ ought to be observed'],['have [has, had] been ＋過去分詞','〜されてしまった、〜されたことがある'],['be being ＋過去分詞','〜されているところだ']],m:'助動詞なら be、完了なら been、進行なら being。その後は必ず過去分詞。'},
+{t:'疑問文・命令文の受動態',q:[
+{id:'v73-16',l:1,s:'Do they speak Spanish in Mexico?<br>＝ ___ in Mexico?',d:'受動態の疑問文に書きかえなさい。',f:[['Is Spanish spoken']],j:'メキシコではスペイン語が話されていますか。',w:'受動態の疑問文は「be ＋主語＋過去分詞」。この they は「その土地の人々」という一般の人なので、by them は付けません。Do は使わず、be 動詞を前に出します。'},
+{id:'v73-17',s:'Who discovered the island?<br>＝ ___ ___ ___ the island discovered?',f:[['By'],['whom'],['was']],j:'だれがその島を発見したのですか。',w:'by の目的語を尋ねるので By whom で始め、その後は「be ＋主語＋過去分詞」です。話しことばでは Who was the island discovered by? とも言います。'},
+{id:'v73-18',l:1,s:'What do you call this fish?<br>＝ ___?',d:'受動態の疑問文に書きかえなさい。',f:[['What is this fish called','What’s this fish called']],j:'この魚は何と呼ばれていますか。',w:'You call this fish X. の受動態は This fish is called X. です。X を尋ねる What を文頭に出し、is を主語の前に置きます。what は補語なので、by は付きません。'},
+{id:'v73-19',s:'Do it at once.<br>＝ Let ___ ___ ___ at once.',f:[['it'],['be'],['done']],j:'すぐにそれをしなさい。',w:'命令文の受動態は「Let ＋ O ＋ be ＋過去分詞」。let O の後は原形なので be です。'}],
+p:[['Yes / No 疑問文','be ＋ S ＋過去分詞 〜 ?'],['疑問詞のある疑問文','疑問詞＋ be ＋ S ＋過去分詞 〜 ?（How often are the flowers watered?）'],['「だれによって」','By whom was S ＋過去分詞 ? ／ Who was S ＋過去分詞＋ by ?'],['命令文','Let ＋ O ＋ be ＋過去分詞']],m:'疑問文は do ではなく be を前に。命令文は Let O be done。'},
+{t:'群動詞の受動態',q:[
+{id:'v35',s:'On his way home, Taro was ___ a stranger.',o:['spoken at','spoken to by','spoken by','spoken with by'],a:2,j:'帰宅の途中で、太郎は見知らぬ人に話しかけられた。',w:'A stranger spoke to Taro. の受動態です。speak to「〜に話しかける」を1つの動詞と考えて to を残し、その後に by を置きます。was laughed at by 〜「〜に笑われた」も同じです。'},
+{id:'v36',s:'He has never ___ Alaska.',d:'彼はアラスカへ行ったまま、連絡がありません。',c:['been','for','from','he','heard','left','since'],r:['been','heard','from','since','he','left','for'],w:'hear from 〜「〜から便りがある」の受動態です。be never heard from で「便りがない」。leave for 〜「〜へ向かって出発する」の for とも区別しましょう。'},
+{id:'v73-13',s:'They have long done away with this practice.<br>＝ This practice has long ___ ___ ___ ___.',f:[['been'],['done'],['away'],['with']],j:'この慣習は、ずっと前から廃止されている。',w:'do away with 〜「〜を廃止する」は3語で1つの動詞の働きをするので、受動態でも away with をそのまま残します。has があるので been done です。'},
+{id:'v74-39',s:'___ public.',d:'だれも人前で笑いものにされるのは好まない。',c:['be','fun','in','likes','made','nobody','of','to'],r:['nobody','likes','to','be','made','fun','of','in'],w:'make fun of 〜「〜をからかう」を1つの動詞と考え、fun of まで残します。like to do の do が受動態になって to be made fun of。in public「人前で」。'}],
+p:[['動詞＋前置詞','be spoken to ／ be laughed at ／ be heard from'],['動詞＋副詞＋前置詞','be done away with ／ be looked up to「尊敬される」'],['動詞＋名詞＋前置詞','be taken care of ／ be made fun of ／ be made a fool of'],['by が続くとき','前置詞＋ by と並ぶ（spoken to by a stranger）']],m:'群動詞は丸ごと1語。最後の前置詞を落とさない。'},
+{t:'by 以外の前置詞を使う受動態',q:[
+{id:'v37',s:'To tell the truth, I’m not much ___ in your story.',o:['interest','interesting','interestingly','interested'],a:4,j:'実を言うと、あなたの話にはあまり興味がない。',w:'interest は「（人に）興味を持たせる」という他動詞なので、人が主語なら過去分詞 interested です。interesting は「（物が人に）興味を持たせるような」。前置詞は in を使います。'},
+{id:'v38',s:'She was caught ___ home.',d:'彼女は帰宅の途中でにわか雨にあった。',c:['a','in','on','her','way','shower'],r:['in','a','shower','on','her','way'],w:'be caught in 〜「（雨や渋滞に）あう」。on one’s way home「帰宅の途中で」。'},
+{id:'v73-8',s:'Everybody in the village knew him.<br>＝ He was ___ ___ everybody in the village.',f:[['known'],['to']],j:'彼は村のみんなに知られていた。',w:'「（人）に知られている」は be known to 〜。by を使うのは、A tree is known by its fruit.「木はその実でわかる」のように、判断の基準を表すときです。'},
+{id:'v73-9',s:'His work satisfied us thoroughly.<br>＝ We ___ thoroughly ___ ___ his work.',f:[['were'],['satisfied'],['with']],j:'私たちは彼の仕事にすっかり満足した。',w:'be satisfied with 〜「〜に満足している」。satisfied が過去形で主語が We なので were。副詞 thoroughly は be と過去分詞の間に入ります。'}],
+p:[['be interested in ／ be caught in','〜に興味がある ／ （雨など）にあう'],['be known to ／ for ／ as','〜（人）に ／ 〜（理由）で ／ 〜として知られている'],['be satisfied with ／ be covered with','〜に満足している ／ 〜でおおわれている'],['be surprised [shocked] at','〜に驚く'],['be killed in','（事故など）で死ぬ']],m:'by 以外の前置詞は、過去分詞と組にして熟語として覚える。'},
+{t:'能動態か受動態か',q:[
+{id:'v73-20',s:'There’s been an accident. A man ___. He’s bleeding badly.',o:['hurts','is hurt','is hurting','is hurted'],a:2,j:'事故がありました。男の人がけがをしています。ひどく出血しています。',w:'「けがをする」は be hurt、be injured、be wounded と受動態で表します。hurt は hurt – hurt – hurt と変化するので、hurted という形はありません。'},
+{id:'v73-22',s:'We ___ at the supper table.',o:['seated','have seated','were seated'],a:3,j:'私たちは夕食のテーブルに着いていた。',w:'seat は「（人を）座らせる」という他動詞なので、「座っている」は be seated です。自動詞の sit なら We sat [were sitting] at 〜 となります。'},
+{id:'v73-23',s:'You ___ if you think he is wrong.',o:['mistake','are mistaken','are mistaking'],a:2,j:'彼が間違っていると思うなら、あなたのほうが間違っています。',w:'「（人が）間違っている」は be mistaken です。動詞の mistake は mistake A for B「AをBと間違える」のように、目的語が必要です。'},
+{id:'v73-24',s:'He ___ from high blood pressure.',o:['suffered','was suffered','has been suffered'],a:1,j:'彼は高血圧に悩んでいた。',w:'suffer from 〜「〜に苦しむ、（病気）を患う」は、日本語で「悩まされる」と訳せても能動態で使います。'},
+{id:'v73-25',s:'The meeting will ___ place tomorrow.',o:['take','be taken'],a:1,j:'その会合は明日行われる。',w:'take place「行われる、起こる」は能動態のまま使います。be held を使うなら The meeting will be held tomorrow. と受動態になります。'}],
+p:[['受動態で表すもの','be hurt [injured] けがをする ／ be seated 座っている ／ be mistaken 間違っている'],['感情','be surprised ／ be shocked ／ be disappointed ／ be pleased'],['能動態で表すもの','suffer from ／ take place ／ happen ／ belong to ／ resemble'],['「行われる」','take place ＝ be held']],m:'日本語の「〜される」で決めない。動詞に目的語があるかどうかで決める。'},
+{t:'不定詞と結びつく受動態',q:[],rel:[[5,'is said to have been','〜だったと言われている'],[8,'need to be fed','えさを与えられる必要がある'],[47,'were made to wait','待たされた']],
+p:[['S is said to do','It is said that S 〜 ＝ They say that S 〜'],['to be ＋過去分詞','不定詞の受動態'],['be made to do ／ be seen to do','make O do, see O do の受動態。原形が to do に変わる']],m:'使役の make と知覚動詞は、受動態になると to が現れる。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='tai-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:q.fl?.[k]?`<span style="flex-basis:100%"></span><label class="en">${q.fl[k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" class="${D&&st.r===0&&!q.f[k].some(a=>norm(a)===norm((st.v||[])[k]))?'ng':''}" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+const REL='futeishi.html';
+const rel=g=>`<div class="ex rel"><p><b>関連問題があります。</b>次の形は、問題集「<a href="${REL}" target="_blank" rel="noopener">不定詞</a>」で練習します。重複を避けるため、ここには問題を載せていません。</p><ul>${g.rel.map(x=>`<li><b>${x[0]}番</b><span class="en" lang="en">${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3>${g.rel?`<p class="key" style="margin:0">関連問題：「不定詞」${g.rel.map(x=>x[0]).join('・')}番</p>`:''}<div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
