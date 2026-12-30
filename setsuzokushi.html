@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第12章 接続詞 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第12章</small>接続詞 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+input.ng{background:var(--mark)}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.rel{margin-left:0}.rel a{color:var(--rose);font-weight:700}.rel ul{list-style:none;margin:8px 0 0;padding:0}.rel li{display:grid;grid-template-columns:6.6em minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'等位接続詞',q:[
+{id:'s1-1',s:'Jim’s Japanese was not very good, ___ his speech still impressed the audience.',o:['because','but','so','therefore'],a:2,j:'ジムの日本語はあまり上手ではなかったが、それでも彼のスピーチは聴衆を感動させた。',w:'前後の内容が反対なので but「だが」。still「それでも」も手がかりです。therefore「それゆえに」は副詞なので、文と文をつなぐことはできません。'},
+{id:'s87-309',s:'I overslept, ___ I was late for the meeting.',o:['because','as','so','but'],a:3,j:'寝坊をした。それで会議に遅れてしまった。',w:'「原因, so 結果」の順です。because や as は後ろに原因が来るので、向きが逆になります。'},
+{id:'s1-2',s:'I can’t speak French, ___ can I read it.',f:[['nor']],j:'私はフランス語を話せないし、読むこともできない。',w:'nor「〜もまた…ない」は否定文の後に続けます。nor の後は can I と疑問文の語順（倒置）になるので、これが空所を決める目印です。'},
+{id:'s1-3',s:'I was not familiar with the town, ___ I managed to get to the hotel.',o:['already','so','then','yet'],a:4,j:'その町には不案内だったが、それでも何とかホテルに着くことができた。',w:'yet は接続詞として「それでも」の意味で使えます。but と似ていますが、「予想に反して」という気持ちが強くなります。'},
+{id:'s1-4',s:'Let him start the work at once, ___ he won’t be able to finish it by five.',d:'彼に仕事をすぐに始めさせましょう。さもないと、5時までに終えることはできないでしょう。',f:[['or','otherwise']],w:'命令文, or 〜「…しなさい。さもないと〜」。If he doesn’t start …, he won’t 〜 と同じ内容です。otherwise でも正解です。'},
+{id:'s1-5',s:'If you study harder, you will pass the examination.<br>＝ Study harder, ___ you will pass the examination.',o:['and','or','but','if'],a:1,j:'もっと一生懸命勉強すれば、試験に受かるだろう。',w:'命令文, and 〜「…しなさい。そうすれば〜」。後ろがよい結果なら and、困る結果なら or です。'}],
+p:[['A, but [yet] B','Aだが、（それでも）B'],['原因, so 結果','それで'],['否定文, nor ＋ V S','〜もまた…ない'],['命令文, and 〜','そうすれば〜'],['命令文, or 〜','さもないと〜']],m:'等位接続詞は and, but, or, nor, so, yet, for。必ず2つの文の間に置く。'},
+{t:'相関接続詞（組で使う接続詞）',q:[
+{id:'s1-6',s:'Smoking is ___ expensive and bad for your health.',d:'喫煙は高くつくし、健康に有害だ。',f:[['both']],w:'both A and B「AもBも」。A と B には同じ種類の語句が来ます。ここでは形容詞 expensive と bad です。'},
+{id:'s86-266',s:'Taro returned home ___.',d:'太郎は雨だから家に帰ったのではなく、疲れていたから家に戻ったのです。',c:['not because','it','but','he','was rainy','because','was tired'],r:['not because','it','was rainy','but','because','he','was tired'],w:'not A but B「AではなくB」。A と B の形をそろえるので、because 節と because 節が並びます。He is not a scholar but a writer. なら、名詞と名詞です。'},
+{id:'s1-8',s:'This book is not only more instructive ___ more interesting than that book.',o:['that','or','nor','but'],a:4,j:'この本はあの本よりも、ためになるだけでなくおもしろい。',w:'not only A but (also) B「AだけでなくBも」。also は省略できます。言いたいのは B のほうです。'},
+{id:'s1-9',s:'To get to the sports arena, you can take ___ the bus or the train.',o:['either','neither','both','nor'],a:1,j:'その競技場へは、バスか電車のどちらかで行ける。',w:'or があるので either A or B「AかBのどちらか」。both なら and、neither なら nor と組みます。'},
+{id:'s1-10',s:'___ my father nor my brother smokes.',o:['Either','Both','Neither','Not only'],a:3,j:'父も兄［弟］もたばこを吸わない。',w:'nor があるので neither A nor B「AもBも〜ない」。neither に否定の意味があるので not は付けません。動詞は近いほうの B に合わせます。'}],
+p:[['both A and B','AもBも'],['either A or B','AかBのどちらか'],['neither A nor B','AもBも〜ない'],['not A but B','AではなくB'],['not only A but (also) B','AだけでなくBも']],m:'相手の語（and, or, nor, but）を見れば決まる。A と B は同じ形にそろえる。'},
+{t:'名詞節を作る接続詞（that・if・whether）',q:[
+{id:'s86-270',s:'___ it took only three months to finish the project is an amazing achievement.',o:['While','If','What','That'],a:4,j:'そのプロジェクトを終えるのに3か月しかかからなかったということは、驚くべき業績だ。',w:'that 節「〜ということ」が、is の主語になっています。that の後は欠けた所のない文、what の後は主語や目的語が欠けた文が来ます。know that 〜 のように、目的語になるときも同じ見分け方です。'},
+{id:'s1-12',s:'I could not believe the fact ___ California used to belong to Mexico.',o:['why','how','that','which'],a:3,j:'カリフォルニアがかつてメキシコの一部だったという事実を、私は信じられなかった。',w:'the fact that 〜「〜という事実」。that 節が fact の内容を説明しています（同格）。後ろが欠けた所のない文なので、関係代名詞 which は使えません。'},
+{id:'s1-13',s:'I doubt ___ we’ll finish in time for Christmas.',o:['how','if','when','why'],a:2,j:'クリスマスに間に合うように終わるかどうか疑わしい。',w:'doubt if [whether] 〜「〜かどうか疑わしい」。ask や wonder、don’t know の後の if も「〜かどうか」です。'},
+{id:'s1-14',s:'___ you should stop smoking is the biggest decision you have to make.',o:['If','Unless','While','Whether'],a:4,j:'たばこをやめるべきかどうかが、あなたが下さなければならない最大の決断だ。',w:'「〜かどうか」の節が文頭で主語になるときは whether を使い、if は使いません。前置詞の後や、to 不定詞の前（whether to do）でも whether だけです。'},
+{id:'s1-15',s:'He is a good writer ___ he has an elegant style.',o:['that','in which','if that','in that'],a:4,j:'気品のある文体を持っているという点で、彼は優れた作家だ。',w:'in that S V「〜という点で」。前置詞の後に that 節は置けないのが原則で、in that と except that は例外です。'},
+{id:'s86-273',s:'We know nothing about him ___ he is a good teacher.',o:['for','except that','in that','if not'],a:2,j:'よい教師であるということを除いて、私たちは彼について何も知らない。',w:'except that S V「〜ということを除いて」。後ろに S V があるので、except だけでなく that が必要です。前の問題の in that と意味で区別します。'}],
+p:[['that S V','〜ということ（後ろは欠けた所のない文）'],['the fact [news, idea, theory] that 〜','〜という事実［知らせ、考え、学説］'],['if ／ whether S V','〜かどうか'],['whether だけが使える所','文頭の主語、前置詞の後、to 不定詞の前'],['in that S V ／ except that S V','〜という点で ／ 〜ということを除いて']],m:'that の後は完全な文。文頭の「〜かどうか」は whether。'},
+{t:'時を表す接続詞',q:[
+{id:'s1-17',s:'I haven’t seen Rich ___ he returned from New Zealand.',f:[['since']],j:'リッチがニュージーランドから戻って以来、彼に会っていない。',w:'since「〜して以来」。主節が現在完了（haven’t seen）で、since の後が過去形（returned）なのが目印です。'},
+{id:'s1-19',s:'You had better write it down ___ you forget it.',o:['after','before','whether','while'],a:2,j:'忘れないうちに書き留めておいたほうがいいよ。',w:'before「〜する前に」は「〜しないうちに」と訳すと自然です。日本語が「ない」でも、before の後に not は付けません。'},
+{id:'s1-20',s:'It ___.',d:'私はまもなく彼に追いつくでしょう。',c:['with him','before','be','won’t','catch','I','up','long'],r:['won’t','be','long','before','I','catch','up','with him'],w:'It won’t be long before S V「まもなく〜する」。「〜するまで長くはかからない」が元の意味です。before の後は、未来のことでも現在形です。'},
+{id:'s1-21',s:'___ I met John, he was still a college student.',o:['At first','For the first time','In the first','The first time'],a:4,j:'初めて会ったとき、ジョンはまだ大学生だった。',w:'the first time S V「初めて〜するとき」。名詞の形のまま接続詞の働きをします。at first「最初は」と for the first time「初めて」は副詞なので、S V を続けられません。'},
+{id:'s1-22',s:'There won’t be any train service ___ this terrible snowstorm is over.',o:['by the time','while','since','until'],a:4,j:'このひどい吹雪がおさまるまで、列車は運行されないだろう。',w:'until「〜するまでずっと」は、それまで状態が続くことを表します。ここでは「運行がない」状態が続きます。'},
+{id:'s1-23',s:'___ you are fifty, the world will have greatly changed.',o:['Until','Since','By the time','While'],a:3,j:'あなたが50歳になるころまでには、世界は大きく変わっているだろう。',w:'by the time「〜するときまでには」は期限を表し、その時までに終わっていることを言います。主節の will have ＋過去分詞が目印です。until と比べて覚えましょう。'},
+{id:'s1-24',s:'She said no every time, ___ at the last moment she suddenly agreed to take us.',o:['until','by','during','where'],a:1,j:'彼女は毎回断っていたが、最後の最後になって突然、私たちを連れて行くことに同意した。',w:'〜, until …「〜して、ついに…」。前から順に訳します。by と during は前置詞なので、S V を続けられません。'},
+{id:'s1-25',s:'You cannot ___ you are ill.',d:'人は病気になって、初めて健康のありがたさがわかるものです。',c:['of','health','appreciate','until','the importance'],r:['appreciate','the importance','of','health','until'],w:'not A until B「BするまでAしない」、つまり「Bして初めてAする」。後ろから「〜して初めて」と訳すと自然です。'}],
+rel:[['j',64,'It has been … since','「〜してから…になる」'],['g',49,'Not until … did I','not until の倒置'],['h',40,'It was not until … that','not until の強調']],
+p:[['since S ＋過去形','〜して以来（主節は現在完了）'],['before S V','〜する前に、〜しないうちに'],['It won’t be long before S V','まもなく〜する'],['until ／ by the time','〜するまでずっと（継続）／ 〜するまでには（期限）'],['the first [last, next] time S V ／ every time S V','初めて［この前、今度］〜するとき ／ 〜するたびに'],['not A until B','Bして初めてAする']],m:'until は「ずっと」、by the time は「までには」。時の副詞節の中に will は入れない。'},
+{t:'「〜するとすぐに」',q:[
+{id:'s1-27',s:'I had hardly left the building when I was asked some questions by a police officer.<br>＝ The ___ I left the building, I was asked some questions by a police officer.',o:['instance','moment','time','sooner'],a:2,j:'建物を出るとすぐに、私は警察官からいくつか質問された。',w:'the moment S V「〜するとすぐに」＝ as soon as。the minute と the instant も同じです。instance は「例」という別の語です。'},
+{id:'s1-28',s:'I will go away ___.',d:'君が出て行けと言えば、すぐに出て行くよ。',c:['directly','me','tell','to','you'],r:['directly','you','tell','me','to'],w:'directly は接続詞として「〜するとすぐに」の意味でも使えます。immediately も同じです。文末の to は to go away を1語で表しています。'},
+{id:'s86-286',s:'No ___ a wheel came off.',d:'その車が角を曲がるやいなや、車輪が外れた。',c:['the car','the corner','had','sooner','than','turned'],r:['sooner','had','the car','turned','the corner','than'],w:'no sooner 〜 than …「〜するとすぐに…」。No sooner が文頭に出ると had S ＋過去分詞の倒置になります。hardly [scarcely] なら when か before と組みます。'}],
+rel:[['j',47,'as soon as you have finished','as soon as の後の時制'],['j',29,'had hardly … when','「〜するとすぐに」'],['g',50,'Hardly had I … when','hardly の倒置']],
+p:[['as soon as S V','〜するとすぐに'],['the moment [minute, instant] S V','同上'],['directly [immediately] S V','同上'],['S had no sooner 過去分詞 〜 than …','〜するとすぐに…した'],['S had hardly [scarcely] 過去分詞 〜 when [before] …','〜するとすぐに…した']],m:'sooner は比較級だから than、hardly は when。文頭に出たら倒置。'},
+{t:'理由を表す接続詞',q:[
+{id:'s2-1',s:'Let’s try to do our best, ___ we can expect no help from anyone else.',o:['since','unless','that','what'],a:1,j:'ほかのだれからも助けは期待できないのだから、全力を尽くすようにしよう。',w:'since には「〜なので」という理由の意味もあります。相手も知っている理由を述べるときによく使い、文頭にも置けます。'},
+{id:'s87-290',s:'Many exam candidates lose marks simply ___ they do not read the questions properly.',o:['because','because of','for','since'],a:1,j:'きちんと設問を読まないという理由だけで失点する受験者が大勢いる。',w:'simply [just, only] because S V「ただ〜という理由だけで」。副詞で強められるのは because だけで、since や for はこの形で使いません。because of の後は名詞です。'},
+{id:'s2-3',s:'A man is not great ___ he knows many things.',o:['for','as','because','since'],a:3,j:'多くのことを知っているからといって、人は偉大だというわけではない。',w:'not 〜 because …「…だからといって〜というわけではない」。not が because 以下まで打ち消しています。just because とすることもよくあります。'},
+{id:'s2-19',s:'___, I have no intention of giving up on the way.',d:'一度決心したからには、途中でやめるつもりはない。',c:['I’ve','that','now','made up','my mind'],r:['now','that','I’ve','made up','my mind'],w:'now that S V「今や〜なのだから」。新しい状況を理由として述べます。that を省略して Now S V とも言えます。make up one’s mind「決心する」。'}],
+p:[['because S V ／ because of 名詞','〜なので'],['since S V ／ as S V','（知ってのとおり）〜なので'],['simply [just, only] because','ただ〜という理由だけで'],['not 〜 because …','…だからといって〜ではない'],['now (that) S V','今や〜なのだから']],m:'副詞で強められる理由の接続詞は because だけ。'},
+{t:'条件を表す接続詞',q:[
+{id:'s2-4',s:'___ you sow at the right time, you cannot expect a rich harvest.',o:['Whenever','If','Unless','Wherever'],a:3,j:'適切な時期に種をまかなければ、豊かな収穫は期待できない。',w:'unless「〜しない限り」。主節が cannot と否定なので、If では「種をまけば収穫は期待できない」となってしまいます。'},
+{id:'s2-5',s:'I will forgive him ___ he acknowledges his mistakes.',o:['provided','otherwise','nevertheless','however'],a:1,j:'間違いを認めるなら、彼を許そう。',w:'provided [providing] (that) S V「〜という条件で、もし〜なら」。過去分詞の形ですが接続詞です。ほかの3つは副詞なので S V を続けられません。'},
+{id:'s2-6',s:'I’ll lend you the money ___ condition that you return it within six months.',o:['with','for','in','on'],a:4,j:'6か月以内に返すという条件で、そのお金を貸しましょう。',w:'on (the) condition that S V「〜という条件で」。前置詞は on です。'},
+{id:'s87-295',s:'___ we miss the train, what shall we do?',o:['Having','Looking','Being','Supposing'],a:4,j:'もし電車に乗り遅れたら、どうしよう。',w:'supposing [suppose] (that) S V「もし〜なら」。「どうするか」と尋ねる文によく使います。Suppose you were President, what would you do? のように、仮定法も使えます。'},
+{id:'s2-20',s:'___ you learn the basic rules of the game, I’m sure you’ll enjoy it a lot.',o:['Although','While','Once','Therefore'],a:3,j:'基本的なルールをいったん覚えれば、きっとそのゲームをとても楽しめるよ。',w:'once S V「いったん〜すると」。副詞の once「一度、かつて」と区別します。後ろに S V が2組あれば接続詞です。'},
+{id:'s2-21',s:'As ___ as I know, all wild animals keep themselves clean.',o:['far','long','possible','well'],a:1,j:'私の知る限り、野生動物はみな体を清潔に保っている。',w:'as far as S V は「〜する範囲では」と範囲を表します。as far as the eye can reach「見渡す限り」も同じ考え方です。'},
+{id:'s2-22',s:'We agreed to buy my daughter a dog ___ she takes it for a walk every day.',o:['while','otherwise','unless','as long as'],a:4,j:'毎日散歩に連れて行きさえすれば、娘に犬を買ってやることにした。',w:'as long as S V は「〜しさえすれば」と条件を表します。「〜する間は」という時間の意味もあります（as long as I live「生きている限り」）。'}],
+p:[['unless S V','〜しない限り'],['provided [providing] (that) ／ on condition that','〜という条件で'],['suppose [supposing] (that)','もし〜なら'],['once S V','いったん〜すると'],['as far as S V','〜する範囲では（知る、見える、関する）'],['as long as S V','〜しさえすれば、〜する間は（条件・時間）']],m:'日本語はどちらも「〜する限り」。範囲なら far、条件なら long。'},
+{t:'譲歩を表す接続詞',q:[
+{id:'s2-8',s:'___ he has lived in Japan for some time, he cannot speak Japanese very well.',o:['Although','Even','However','Nevertheless'],a:1,j:'彼はしばらく日本に住んでいるが、日本語があまり上手に話せない。',w:'although [though] S V「〜だけれども」。even, however, nevertheless は副詞なので、2つの文をつなぐことはできません。'},
+{id:'s2-9',s:'___ it rains tomorrow, the music festival will take place as planned.',o:['Although','Even if','During','Because'],a:2,j:'たとえ明日雨が降っても、音楽祭は予定どおり行われる。',w:'even if「たとえ〜しても」は、起こるかどうかわからないことに使います。明日の雨はまだ事実ではないので although は合いません。'},
+{id:'s87-303',s:'___ a vast amount of research has been conducted, there is still a great deal that is not known about the workings of the human brain.',o:['Despite','Even though','In spite of','Whether'],a:2,j:'膨大な量の研究が行われてきたにもかかわらず、人間の脳の働きにはまだわからないことがたくさんある。',w:'even though「〜なのに」は、事実に使います。despite と in spite of も意味は似ていますが、前置詞なので後ろは名詞だけです。'},
+{id:'s2-10',s:'Dark ___ it was, we found our way back.',o:['as','if','that','while'],a:1,j:'暗かったけれども、私たちは帰り道を見つけた。',w:'形容詞＋ as [though] S V「〜だけれども」。Though it was dark と同じ内容です。形容詞を文頭に出した形だと気づくことが大切です。'},
+{id:'s2-11',s:'You must go there with your parents, ___ you like it or not.',o:['when','though','whether','as'],a:3,j:'好むと好まざるとにかかわらず、両親といっしょにそこへ行かなければならない。',w:'whether A or B「AであろうとBであろうと」。名詞節の whether「〜かどうか」と違い、ここでは文に付け加えられた副詞節です。'},
+{id:'s2-25',s:'___ I sympathize with you in your situation, I can’t help you.',o:['While','Whether','Whichever','Since'],a:1,j:'あなたの置かれた状況には同情するが、力になることはできない。',w:'while には「〜だけれども」という譲歩の意味もあり、このときはふつう文頭に置きます。Since では「同情するので、助けられない」となり、意味が通りません。'}],
+p:[['although [though] S V','〜だけれども'],['even though S V ／ even if S V','〜なのに（事実）／ たとえ〜しても（仮定）'],['despite [in spite of] 名詞','〜にもかかわらず（前置詞）'],['形容詞＋ as [though] S V','〜だけれども'],['whether A or B [or not]','AであろうとBであろうと'],['while S V（文頭）','〜だけれども']],m:'後ろが S V なら接続詞、名詞だけなら前置詞。事実は though、仮定は if。'},
+{t:'結果・目的を表す接続詞',q:[
+{id:'s2-12',s:'The soup was ___ hot that I almost burned my tongue.',o:['such','much','very','so'],a:4,j:'スープがとても熱くて、もう少しで舌をやけどするところだった。',w:'so ＋形容詞［副詞］＋ that S V「とても…なので〜」。後ろに that があるので very は使えません。'},
+{id:'s2-13',s:'It was ___ a terrible day that we decided not to go.',o:['very','so','specially','such'],a:4,j:'とてもひどい天気の日だったので、私たちは行かないことにした。',w:'後ろが a terrible day と名詞のまとまりなので such です。so を使うなら so terrible a day と語順が変わります。'},
+{id:'s2-14',s:'___ was the professor’s pride that she could not ignore the insult.',o:['So','Such','Small','Little'],a:2,j:'教授の自尊心はとても強かったので、その侮辱を無視することができなかった。',w:'S is such that 〜「Sは大変なものなので〜」の such が文頭に出て、倒置になった形です。so は後ろに形容詞が必要で、So great was 〜 that なら可能です。'},
+{id:'s2-15',s:'I got up at five that morning so as to catch the first train.<br>＝ I got up at five that morning ___ ___ I could catch the first train.',f:[['so'],['that']],j:'始発電車に間に合うように、私はその朝5時に起きた。',w:'so that S can [will, may] 〜「〜できるように」と目的を表します。so と that が離れず、後ろに助動詞があるのが目印です。話しことばでは that を省略して so I could catch 〜 とも言います。'},
+{id:'s2-17',s:'He worked hard for ___ he should fail again.',d:'また失敗するといけないから、彼は一生懸命勉強した。',f:[['fear']],w:'for fear (that) S should [might] 〜「〜するといけないから、〜しないように」。fear「恐れ」に「〜したら困る」の意味があるので、not は付けません。lest S (should) 〜 も同じ意味です。'},
+{id:'s2-18',s:'I don’t think it’ll rain, but I’ll take an umbrella ___ it does.',o:['as if','even though','in case','now that'],a:3,j:'雨は降らないと思うが、降るといけないから傘を持って行く。',w:'in case S V「〜するといけないから、〜に備えて」。in case の後は、未来のことでも現在形（does）です。should を使うこともあります。'}],
+p:[['so ＋形容詞［副詞］＋ that S V','とても…なので〜（結果）'],['such (a) 形容詞＋名詞＋ that S V','とても…な—なので〜（結果）'],['Such is S that 〜','Sは大変なものなので〜'],['so that S can [will, may] 〜','〜できるように（目的）'],['for fear (that) S should 〜','〜するといけないから'],['in case S V','〜するといけないから、〜に備えて']],m:'so 〜 that と離れていれば結果、so that とくっついて助動詞があれば目的。'},
+{t:'while と as、the way',q:[
+{id:'s2-23',s:'The train is out of service ___ the rail construction is going on.',o:['with','while','after','during'],a:2,j:'鉄道工事が行われている間、列車は運休している。',w:'while S V「〜している間」。during は前置詞なので during the construction のように名詞が続きます。'},
+{id:'s2-24',s:'Some people say that the Internet is a passing fashion, ___ others believe it is a turning point in human history.',o:['during','while','judging from','considering'],a:2,j:'インターネットは一時の流行だと言う人もいる一方で、人類の歴史の転換点だと考える人もいる。',w:'while「〜する一方で」と、2つのことを対比する使い方です。some 〜, others … が目印になります。'},
+{id:'s2-26',s:'___ we went up the mountain, the air became thinner.',o:['As','During','When','Since'],a:1,j:'山を登るにつれて、空気が薄くなった。',w:'as「〜するにつれて」。thinner のような比較級や、become, grow など変化を表す語といっしょによく使います。'},
+{id:'s2-28',s:'Don’t touch my writing-table; leave it ___ it is.',o:['when','if','that','as'],a:4,j:'私の書き物机に触らないで、そのままにしておいてください。',w:'as S V「〜するように、〜するとおりに」（様態）。leave it as it is で「それを今あるとおりに、そのままにしておく」。Do in Rome as the Romans do.「郷に入っては郷に従え」の as も同じです。'},
+{id:'s2-29',s:'Mary ___ a lot of girls did.',d:'メアリーは、多くの少女と同じように彼女を見た。',c:['way','her','at','looked','the'],r:['looked','at','her','the','way'],w:'the way S V は「〜するように」と、as と同じ働きをすることがあります。did は looked at her の代わりです。'}],
+rel:[['k',15,'as if he knew','「まるで〜であるかのように」'],['k',16,'as if nothing had occurred','「まるで〜したかのように」']],
+p:[['while S V','〜している間 ／ 〜する一方で ／ 〜だけれども'],['during 名詞','〜の間（前置詞）'],['as S V','〜するとき ／ 〜なので ／ 〜するにつれて ／ 〜するように'],['leave [accept] O as it is','Oをあるがままにしておく［受け入れる］'],['the way S V','〜するように']],m:'as の意味は後ろで見分ける。比較級や変化なら「つれて」、同じ動作なら「ように」。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='setsuzokushi-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:q.fl?.[k]?`<span style="flex-basis:100%"></span><label class="en">${q.fl[k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" class="${D&&st.r===0&&!q.f[k].some(a=>norm(a)===norm((st.v||[])[k]))?'ng':''}" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+const REL={j:['第1章','jisei.html'],g:['第14章','gimon.html'],h:['第15章','hitei.html'],k:['第5章','kateihou.html']};
+const rel=g=>`<div class="ex rel"><p><b>関連問題があります。</b>次の形は、ほかの章で練習します。重複を避けるため、ここには問題を載せていません。</p><ul>${g.rel.map(x=>`<li><a href="${REL[x[0]][1]}" target="_blank" rel="noopener">${REL[x[0]][0]} ${x[1]}番</a><span class="en" lang="en">${x[2]}</span><span>${x[3]}</span></li>`).join('')}</ul></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3>${g.rel?`<p class="key" style="margin:0">関連問題：${g.rel.map(x=>REL[x[0]][0]+x[1]+'番').join('・')}</p>`:''}<div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
