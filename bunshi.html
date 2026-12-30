@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8章 分詞 自主トレ問題集</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#1d181b,#f5ecf0);--rose:light-dark(#b8285f,#ff8db4);--tint:light-dark(#fdeaf1,#33202a);--line:light-dark(#e3a9c0,#75485a);--soft:light-dark(#66575e,#c5b1ba);--mark:light-dark(#fff0a8,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.en{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--bg)}
+.b{font-weight:700;padding:4px 16px;border:1.5px solid var(--rose);color:var(--rose);border-radius:6px}
+.b[aria-pressed=true],.go{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);border-bottom:2px solid var(--rose);padding-block:24px 18px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:900}
+h1 small{display:block;font-size:18px;line-height:1.5;color:var(--rose)}
+header p{max-width:46em;color:var(--soft);margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header id="top"><div class="in"><h1><small>第8章</small>分詞 自主トレ問題集</h1>
+<p>選択肢を押すと、その場で正解と解説が出ます。書き込みと並べかえは「答え合わせ」を押してください。わからないときは「答えを見る」で確認できます。</p>
+<div class="row"><button class="b" id="vq" aria-pressed="true">問題と解説</button><button class="b" id="vp" aria-pressed="false">ポイントだけ見る</button><button class="b" id="all">すべての正解を表示</button><button class="b" id="redo">間違えた問題だけ解き直す</button><button class="b" id="reset">最初から解き直す</button></div></div></header>
+<style>
+#main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding-block:24px 80px}
+#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:2px solid var(--rose);padding:10px 12px}
+#score{font-weight:900;font-size:20px;line-height:1.4}#score small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#sheet h3{font-size:14px;line-height:1.4;margin:10px 0 4px;color:var(--rose)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cells a{height:38px;display:grid;place-items:center;border:1.4px solid var(--rose);border-radius:12px;color:var(--rose);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.cells a.r1{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cells a.r0{background:var(--mark);color:var(--ink);border:2.5px solid var(--ink);font-weight:900}.cells a.r2{background:var(--tint);color:var(--ink);border-style:dashed}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.g{margin-bottom:44px}.g>h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;background:var(--rose);color:var(--bg);padding:8px 14px}
+article{padding:16px 4px;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);font-size:19px;line-height:1.6;margin-bottom:8px}.st>b{color:var(--rose);font-size:20px}
+.st .jp{display:block;font-size:16px;color:var(--soft)}
+.st u{text-decoration:none;border-bottom:2px solid var(--rose);padding:0 1.5em;margin-inline:3px}
+.op,.act,.ex{margin-left:38px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}
+.op button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:18px;line-height:1.35}
+.op i{font:15px/28px "Source Serif 4",serif;width:24px;height:30px;border:1.4px solid var(--rose);border-radius:50%;text-align:center;color:var(--rose)}
+.op em,.res{font:700 14px "Zen Kaku Gothic New",sans-serif}
+.op button:not(:disabled):hover{background:var(--tint)}.op button:disabled{cursor:default;color:inherit}
+.op .ok{background:var(--tint);border-color:var(--ink);font-weight:600}.op .ok i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .ng{background:var(--mark)}.op .ng>span{text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act .see{border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-size:15px}
+input{font:18px "Source Serif 4",serif;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;height:44px;width:9em;padding:0 10px}
+input.ng{background:var(--mark)}
+.line{flex:1 1 100%;min-height:48px;border-bottom:2px solid var(--rose);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:4px;color:var(--soft);font-size:15px}
+.chip{border:1.5px solid var(--line);border-radius:22px;padding:2px 14px;font-size:17px}.line .chip{color:var(--ink);background:var(--tint)}.chip:disabled{opacity:.3}
+.ex{background:var(--tint);padding:12px 16px;margin-top:12px}.ex p+p{margin-top:6px}.again{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:4px}.ex .an{font-size:18px}.ex .an b{background:var(--mark);padding:0 4px}
+.rel{margin-left:0}.rel a{color:var(--rose);font-weight:700}.rel ul{list-style:none;margin:8px 0 0;padding:0}.rel li{display:grid;grid-template-columns:6.6em minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.pt{border:2px solid var(--rose);margin-top:18px;padding:14px 18px}.pt h3{font-size:18px;color:var(--rose)}
+.pt dl{margin:6px 0 0}.pt dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;border-top:1px solid var(--line);padding:7px 0}.pt dt{font-weight:700}.pt dd{margin:0}
+.pt .mem{border-top:2px solid var(--rose);padding-top:10px;font-weight:700}.pt .mem span{background:var(--mark);padding:1px 4px}
+#none{padding:30px 0;font-size:18px}
+#up{position:fixed;right:16px;bottom:16px;display:none;border-radius:24px;text-decoration:none;align-items:center;min-height:46px}
+@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
+@media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<a class="b go" id="up" href="#sheet">一覧へ戻る</a>
+<script>
+{
+// id:記録用の番号(変更しない) s:問題文 d:問題文に添える日本語 o:選択肢 a:正解(1〜) j:訳 w:解説
+// f:書き込みの正解(空所ごとの配列)  c:整序の語句 r:整序の正解(語句の配列)
+const G=[
+{t:'名詞を修飾する分詞',q:[
+{id:'b2',s:'A ___ man will catch at a straw.',o:['drown','drowned','drowning'],a:3,j:'おぼれる者はわらをもつかむ。',w:'現在分詞は「〜している、〜しかけている」という進行中の動作を表すので、drowning man は「おぼれかけている人」。drowned man は「おぼれ死んだ人」になります。'},
+{id:'b4',s:'The teacher distributed ___ sheets.',d:'先生はプリントを配った。',o:['print','printed','printer','printing'],a:2,w:'sheets は「印刷される」側なので過去分詞です。a broken leg「骨折した脚」も同じ形。分詞が1語だけなら、ふつう名詞の前に置きます。'},
+{id:'b3',s:'Mr. Jones is a very ___ man because he is always talking about himself.',o:['bored','boring','interested'],a:2,j:'ジョーンズさんはいつも自分の話ばかりしているので、とても退屈な人だ。',w:'bore は「退屈させる」という他動詞です。人が主語でも、「まわりを退屈させる」なら boring、「自分が退屈している」なら bored。人だから -ed と決めないことが大切です。'},
+{id:'b91-181',s:'Yesterday a friend of mine ___ in China came to Tokyo to attend a meeting.',o:['to live','lived','living','lives'],a:3,j:'昨日、中国に住む私の友人の1人が、会議に出席するため東京にやってきた。',w:'文の動詞は came なので、lived や lives を入れると動詞が2つになります。「友人が住んでいる」という能動の関係なので living。in China を伴うので名詞の後ろに置きます。'},
+{id:'b91-183',e:1,s:'As you know, Microsoft developed a computer operating system {calling|called} Windows.',f:[['calling','calling windows','system calling'],['called','called windows','system called']],j:'ご存じのとおり、マイクロソフト社はウィンドウズと呼ばれるコンピュータの基本ソフトを開発した。',w:'system は「呼ばれる」側なので過去分詞 called。a system called Windows「ウィンドウズという（名前の）システム」の形で、よく使います。'},
+{id:'b7',s:'A ___ to her car.',d:'道路に横倒しになった1本の木で、彼女の車は通行が妨げられた。',c:['an obstacle','fallen','the road','tree','across','was'],r:['tree','fallen','across','the road','was','an obstacle'],w:'自動詞の過去分詞は「〜してしまった」と完了を表します。fallen は「倒れた」で、受け身ではありません。fallen leaves「落ち葉」、a retired teacher「退職した先生」も同じです。'},
+{id:'b91-184',s:'___ the clouds.',d:'雲の向こうから光がさしている。',c:['behind','light','coming','is','there','from'],r:['there','is','light','coming','from','behind'],w:'There is S doing「Sが〜している」。from behind 〜「〜の後ろから」のように、前置詞が2つ続くこともあります。'},
+{id:'b91-185',s:'There was an expensive watch ___ in the locker room.',o:['leaving','to be leaving','left','to have left'],a:3,j:'ロッカールームに高価な腕時計が置き忘れてあった。',w:'There is S ＋過去分詞「Sが〜されている」。時計は「置き忘れられる」側なので left。前の問題の coming と、能動か受動かで見分けます。There is no time left.「残り時間がない」もこの形です。'}],
+p:[['現在分詞','〜している（能動・進行）'],['他動詞の過去分詞','〜された（受動）'],['自動詞の過去分詞','〜してしまった（完了）。fallen, retired, grown-up'],['置く場所','1語なら名詞の前、語句が付けば名詞の後ろ'],['感情を表す分詞','-ing「人を〜させる」／ -ed「人が〜している」'],['There is S doing ／ done','Sが〜している ／ 〜されている']],m:'名詞を主語にして考える。「する」なら -ing、「される」なら過去分詞。'},
+{t:'補語になる分詞',q:[
+{id:'b10',s:'George looked ___ when I asked him to sing.',o:['embarrassed','embarrasses','embarrassing','embarrassment'],a:1,j:'歌ってくれるように頼むと、ジョージは困った顔をした。',w:'embarrass は「（人を）困らせる」。ジョージ自身が困っているので過去分詞です。look C「Cに見える」の補語の位置です。'},
+{id:'b11',s:'The driver kept the engine ___ while we waited.',o:['run','to run','running','ran'],a:3,j:'私たちが待っている間、運転手はエンジンをかけたままにしていた。',w:'keep O doing「Oを〜している状態にしておく」。エンジンが「動いている」という能動の関係です。I’m sorry to have kept you waiting.「お待たせしてすみません」も同じ形です。'},
+{id:'b12',s:'I cannot keep my eyes ___ to his terrible situation.',o:['to close','close','closing','closed'],a:4,j:'彼のひどい状況に、目をつぶっていることはできない。',w:'目は「閉じられる」側なので keep O ＋過去分詞。keep the door locked「ドアに鍵をかけておく」も同じです。前の問題と、O と C の関係で見分けます。'},
+{id:'b13',s:'I heard him ___ a song in the bathroom.',o:['singing','having sung','to sing','to be singing'],a:1,j:'彼が浴室で歌を歌っているのが聞こえた。',w:'hear O doing「Oが〜しているのが聞こえる」。動作の途中を表します。始めから終わりまでなら原形で hear O do。to 不定詞は使いません。'},
+{id:'b14',s:'I heard my name ___ while I was sleeping.',o:['calling','calls','called','call'],a:3,j:'眠っているとき、自分の名前が呼ばれるのが聞こえた。',w:'名前は「呼ばれる」側なので hear O ＋過去分詞。日本語では「呼ぶのが聞こえた」とも言えるので、O と C の関係で確かめます。'},
+{id:'b91-191',s:'Though he had tried to run away secretly, he was ___ out of the house.',o:['seeing to come','seen come','seen coming','seeing coming'],a:3,j:'彼はひそかに逃げ出そうとしたが、家から出てくるところを見られてしまった。',w:'see O doing の受動態は be seen doing で、分詞はそのまま残ります。原形の see O do を受動態にすると be seen to do と to が付くので、seen come は誤りです。'},
+{id:'b91-192',e:1,s:'I had no difficulty in making myself {understand|understood} in English when I went to America last summer.',f:[['understand','myself understand','making myself understand'],['understood','myself understood','making myself understood']],j:'この前の夏アメリカに行ったとき、英語で自分の言いたいことをわかってもらうのに苦労しなかった。',w:'make oneself understood「自分の言うことをわかってもらう」。自分（の言葉）は「理解される」側なので過去分詞です。make oneself heard「自分の声を届かせる」も同じ形です。'},
+{id:'bc-have',s:'I had my wallet ___ on the crowded train.',o:['steal','stealing','stolen','to steal'],a:3,j:'混んだ電車の中で財布を盗まれた。',w:'have O ＋過去分詞「Oを〜される、〜してもらう」。財布は「盗まれる」側です。I was stolen my wallet. とは言えません。I had my hair cut.「髪を切ってもらった」もこの形です。'}],
+rel:[['t',15,'interested in','感情を表す過去分詞'],['t',20,'be seated','「座っている」'],],
+p:[['keep [leave] O doing ／ done','Oを〜している ／ 〜された状態にしておく'],['see [hear] O doing ／ done','Oが〜している ／ 〜されるのを見る［聞く］'],['be seen doing ／ be seen to do','〜しているのを ／ 〜するのを見られる'],['make oneself understood ／ heard','わかってもらう ／ 声を届かせる'],['have [get] O done','Oを〜してもらう、〜される']],m:'O と C の間に「する」か「される」かの関係を見つける。'},
+{t:'分詞構文の基本',q:[
+{id:'b21',s:'As I was free, I went out for a walk.<br>＝ ___ ___, I went out for a walk.',f:[['Being'],['free']],j:'暇だったので、散歩に出かけた。',w:'接続詞 As と、主節と同じ主語 I を取り、動詞 was を being に変えます。時（〜すると）、理由（〜なので）、条件（〜すれば）などの意味は、前後の内容から決まります。'},
+{id:'b18',s:'When I came into the room, there were some flowers on the table.<br>＝ Coming into the room, ___ ___ ___ ___ on the table.',f:[['I'],['found','saw'],['some'],['flowers']],j:'部屋に入ると、テーブルの上に花があった。',w:'分詞構文に主語がないときは、主節の主語と同じはずです。部屋に入ったのは「私」なので、主節を I で始めます。there were 〜 と続けると、だれが入ったのかわからない誤った文になります。'},
+{id:'b19',s:'___ what to do, I asked her for help.',o:['Not to know','Knowing not','To know not','Not knowing'],a:4,j:'どうしたらよいかわからなかったので、彼女に助けを求めた。',w:'分詞構文の否定は、not［never］を分詞の直前に置きます。完了形でも Not having 〜 と、having の前です。'},
+{id:'b22',s:'The information, ___ at the right moment, threw much light upon the mystery.',o:['came','coming','to come','which coming'],a:2,j:'その情報はちょうどよい時に入ってきて、謎の解明に大いに役立った。',w:'分詞構文は主語のすぐ後にも入ります。文の動詞は threw なので came は不可。関係代名詞を使うなら which came です。throw light upon 〜「〜を解明する手がかりとなる」。'},
+{id:'b23',s:'He looked sadly at the damaged car, ___ how much it would cost to repair.',o:['to wonder','was wondered','wondering'],a:3,j:'修理にいくらかかるだろうかと考えながら、彼は壊れた車を悲しそうに見た。',w:'文の後ろに置く分詞構文は、「〜しながら」（同時）や「そして〜」（結果）の意味になることが多く、前から順に訳せます。'}],
+p:[['作り方','接続詞と主語を取り、動詞を -ing にする'],['意味','時、理由、条件、譲歩、「〜しながら」「そして〜」'],['主語','分詞の主語＝主節の主語'],['否定','Not doing 〜 ／ Not having done 〜'],['位置','文頭、主語の直後、文末']],m:'分詞構文を見たら、まず主節の主語と「する・される」の関係を確かめる。'},
+{t:'完了形・過去分詞で始まる分詞構文',q:[
+{id:'b26',s:'___ well the night before, I felt much better.',o:['To sleep','To have slept','Sleeping','Having slept'],a:4,j:'前の晩によく眠ったので、ずっと気分がよくなった。',w:'the night before「その前の晩」と、主節の felt よりも前のことなので having ＋過去分詞です。Sleeping だと「眠っている」のと「気分がよい」のが同じ時になります。'},
+{id:'b27',s:'On my way I had been caught in a traffic jam, so I was late for school.<br>＝ ___ ___ caught in a traffic jam on my way, I was late for school.',f:[['Having'],['been']],j:'途中で交通渋滞にあったので、学校に遅刻した。',w:'「渋滞にあった」のは遅刻したより前で、しかも受動態なので having been ＋過去分詞です。Having been は省略することもできます。'},
+{id:'b91-199',s:'___ from the airplane, the lake looks like a huge doughnut.',o:['See','To be seen','Seen','Having seen'],a:3,j:'飛行機から見ると、その湖は巨大なドーナツのように見える。',w:'主節の主語 the lake は「見られる」側なので過去分詞です。(Being) seen の being はふつう省略します。日本語の「見ると」につられて Seeing を選ばないこと。'},
+{id:'b31',s:'The amount of money he proposes to spend is silly ___ the size of the problem.',o:['compared with','comparing','considered because','considering with'],a:1,j:'彼が使おうと提案している金額は、問題の大きさと比べるとばかげている。',w:'compared with [to] 〜「〜と比べると」。金額が「比べられる」側なので過去分詞です。決まった言い方として覚えましょう。'}],
+p:[['Having ＋過去分詞','主節の動詞より前のこと'],['(Being) ＋過去分詞','〜されて（受動）。being は省略'],['(Having been) ＋過去分詞','それより前に〜されて'],['compared with [to] 〜','〜と比べると'],['Written in 〜 ／ Seen from 〜','〜で書かれているので ／ 〜から見ると']],m:'「前のこと」なら having、「される」なら過去分詞。'},
+{t:'主語の付いた分詞構文（独立分詞構文）',q:[
+{id:'b32',s:'This ___ the case, I had little to say.',o:['been','being','is','was'],a:2,j:'こういう事情だったので、私にはほとんど言うことがなかった。',w:'分詞の主語 This が主節の主語 I と違うので、分詞の前に残します。コンマだけで2つの文はつなげないので、is や was は入りません。This being the case「こういうわけで」。'},
+{id:'b91-198',s:'There ___ no available information on the crime, the police asked the mass media for cooperation.',o:['being','having','is','seems'],a:1,j:'その犯罪に関する情報が得られなかったので、警察はマスコミに協力を求めた。',w:'As there was no 〜 を分詞構文にすると There being no 〜 です。there は主語のように、分詞の前に残します。'},
+{id:'b91-197',s:'___ the night before, the road was muddy.',o:['It having rained','Having rained','Having been rained','It being rained'],a:1,j:'前の晩に雨が降ったので、道路はぬかるんでいた。',w:'「雨が降る」の主語は天候の it で、主節の主語 the road とは違うので It を残します。the night before と前のことなので having rained。rain は自動詞なので受け身にはなりません。'},
+{id:'b33',s:'We shall start tomorrow morning, weather ___.',d:'天気がよければ、私たちは明朝出発します。',f:[['permitting']],w:'weather permitting「天気が許せば、天気がよければ」＝ if the weather permits。決まった言い方です。'},
+{id:'b35',s:'All things ___, he did unusually well.',o:['considering','considered','were considered'],a:2,j:'あらゆることを考え合わせると、彼は並外れてよくやった。',w:'things は「考慮される」側なので過去分詞。all things considered「すべてを考え合わせると」。were considered では、コンマだけで2つの文をつなぐことになってしまいます。'},
+{id:'b36',s:'They will send you the book for ten dollars, postage ___.',o:['including','inclusion','included'],a:3,j:'10ドル、送料込みで、その本を送ってくれます。',w:'postage は「含まれる」側なので included。前置詞の including を使うなら、語順が変わって including postage です。'}],
+p:[['S′ ＋分詞 〜, S V','分詞の主語が主節と違うときは残す'],['There being no 〜','〜がないので'],['It being fine ／ It having rained','天気がよいので ／ 雨が降ったので'],['This being the case','こういうわけで'],['weather permitting ／ all things considered','天気がよければ ／ すべてを考え合わせると']],m:'主語が違えば残す。コンマだけで文と文はつなげないので、片方は分詞にする。'},
+{t:'慣用表現・接続詞＋分詞・強調',q:[
+{id:'b24',s:'Generally ___, women live longer than men.',f:[['speaking']],j:'一般的に言えば、女性は男性より長生きする。',w:'主語が一般の人（we, you）なので、主節の主語と違っても省略した決まった言い方です。frankly speaking「率直に言えば」、strictly speaking「厳密に言えば」も同じです。'},
+{id:'b91-202',s:'___ cars, I’ve got an environmentally-friendly one.',o:['Speaking of','Talking to','To talk','To be spoken'],a:1,j:'車と言えば、私は環境にやさしい車を持っている。',w:'speaking [talking] of 〜「〜と言えば」。前に出た話題を受けて、話を広げるときに使います。talking to 〜 は「〜に話しかけて」です。'},
+{id:'b25',s:'___ all things into consideration, she was a happy girl.',f:[['Taking']],j:'あらゆることを考慮に入れると、彼女は幸せな少女だった。',w:'take A into consideration [account]「Aを考慮に入れる」の分詞構文です。考慮するのは話し手なので Taking。All things considered とは、分詞の形が違うことに注意しましょう。'},
+{id:'b37',s:'While ___ in London, I visited the British Museum.',o:['stayed','staying','I stay'],a:2,j:'ロンドンに滞在している間に、大英博物館を訪れた。',w:'意味をはっきりさせるために、分詞構文の前に接続詞を残した形です。while (I was) staying と、S ＋ be の省略と考えることもできます。visited と時が合わないので I stay は不可。'},
+{id:'b40',s:'Standing as it ___ on a hill, the restaurant commands a fine view.',o:['could','does','has','was'],a:2,j:'このとおり丘の上に立っているので、そのレストランは眺めがよい。',w:'分詞 ＋ as S do [does, did]「このとおり〜なので」と、分詞構文を強めます。stand は一般動詞なので does。過去分詞なら Written as it is in easy English 〜 と be 動詞を使います。'}],
+rel:[['k',19,'Judging from 〜','「〜から判断すると」'],['z',34,'Considering 〜','「〜を考えると」'],['h',33,'unless spoken to','接続詞＋過去分詞']],
+p:[['generally [frankly, strictly] speaking','一般的に［率直に、厳密に］言えば'],['speaking of 〜','〜と言えば'],['judging from 〜 ／ considering 〜','〜から判断すると ／ 〜を考えると'],['taking 〜 into consideration','〜を考慮に入れると'],['when [while, if, though, unless] ＋分詞','S ＋ be を省略した形'],['doing as S do ／ done as S be','このとおり〜なので（強調）']],m:'慣用表現は、主語の違いを気にせず丸ごと覚える。'},
+{t:'付帯状況の with',q:[
+{id:'b41',s:'She listened to me, ___.',d:'彼女は涙を流しながら、私の話を聞いていた。',c:['falling','with','her','eyes','tears','from'],r:['with','tears','falling','from','her','eyes'],w:'with O doing「Oが〜している状態で」。涙が「落ちる」という能動の関係です。With summer approaching, 〜「夏が近づいているので」のように、理由の意味になることもあります。'},
+{id:'b43',s:'He sat there with his legs ___.',o:['cross','across themselves','crossed','crossing','in a cross','in cross'],a:3,j:'彼は脚を組んでそこに座っていた。',w:'脚は「組まれる」側なので with O ＋過去分詞。with one’s arms folded「腕を組んで」、with one’s eyes closed「目を閉じて」、with his hands tied behind his back「後ろ手に縛られて」も同じ形です。'},
+{id:'b46',s:'He sat ___.',d:'彼は壁にもたれて座った。',c:['against','back','with','the','his','wall'],r:['with','his','back','against','the','wall'],w:'with O ＋前置詞句「Oを〜にして」。分詞のほかに、副詞（with his coat collar up「コートのえりを立てて」）や形容詞も使えます。'}],
+rel:[['z',27,'with your mouth full','with O ＋形容詞']],
+p:[['with O doing','Oが〜している状態で（能動）'],['with O done','Oが〜された状態で（受動）'],['with O ＋形容詞・副詞・前置詞句','Oが〜の状態で'],['よく出る形','with one’s arms folded [legs crossed, eyes closed]']],m:'with の後の O と分詞に「する・される」の関係がある。体の部分はたいてい過去分詞。'}];
+
+const Q=G.flatMap((g,i)=>g.q.map(q=>({...q,g:i})));Q.forEach((q,i)=>q.n=i+1);
+const $=i=>document.getElementById(i),KEY='bunshi-v1',hot=null;
+let A={},only=null,view='q';
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
+const done=q=>A[q.id]&&A[q.id].r!==undefined;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
+const wrong=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$1');
+function full(q){if(q.e)return q.s.replace(/\{(.+?)\|(.+?)\}/g,'<b>$2</b>');const w=q.f?q.f.map(x=>x[0]):[q.c?q.r.join(' '):q.o[q.a-1]];let i=0;return q.s.replace(/___/g,()=>`<b>${i?w[i++]:cap(q,w[i++])}</b>`)}
+function card(q){
+ const st=A[q.id]||{},D=done(q);let body='';
+ if(q.o)body=`<div class="op">${q.o.map((o,k)=>{const ok=D&&k+1===q.a,ng=D&&st.v===k+1&&!ok;return `<button id="o${q.n}-${k+1}" data-q="${q.n}" data-o="${k+1}" class="${ok?'ok':ng?'ng':''}" ${D?'disabled':''}><i>${k+1}</i><span class="en" lang="en">${o}</span><em>${ok?'正解':ng?'あなたの答え':''}</em></button>`}).join('')}</div>`;
+ else if(q.f)body=`<div class="act">${q.f.map((_,k)=>`${q.e?`<label for="f${q.n}-${k}">${['誤り','→ 正しい形'][k]}</label>`:q.fl?.[k]?`<span style="flex-basis:100%"></span><label class="en">${q.fl[k]}</label>`:''}<input id="f${q.n}-${k}" data-q="${q.n}" aria-label="${q.n}番 ${q.e?['誤り','正しい形'][k]:'空所'+(k+1)}" value="${esc((st.v||[])[k]||'')}" autocapitalize="off" autocomplete="off" spellcheck="false" class="${D&&st.r===0&&!q.f[k].some(a=>norm(a)===norm((st.v||[])[k]))?'ng':''}" style="width:${q.l?'100%':q.e?'11em':q.f.length>1?'6.5em':'9em'}" ${D?'disabled':''}>`).join('')}`;
+ else{const p=st.v||[];body=`<div class="act"><div class="line">${p.length?p.map((c,i)=>`<button class="chip en" data-q="${q.n}" data-x="${i}" aria-label="${q.c[c]} を戻す" ${D?'style="pointer-events:none"':''}>${q.c[c]}</button>`).join(''):'語句を順に押してください。押し直すと戻せます。'}</div>${D?'':q.c.map((c,i)=>`<button class="chip en" id="c${q.n}-${i}" data-q="${q.n}" data-c="${i}" ${p.includes(i)?'disabled':''}>${c}</button>`).join('')}`}
+ if(!q.o)body+=D?`<span class="res">${['不正解','正解',''][st.r]}</span></div>`:`<button class="b go" id="j${q.n}" data-q="${q.n}" data-j="1">答え合わせ</button><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ else if(!D)body+=`<div class="act"><button class="see" id="s${q.n}" data-q="${q.n}" data-s="1">答えを見る</button></div>`;
+ const ex=D?`<div class="ex" tabindex="-1" id="e${q.n}">${q.e||/___/.test(q.s)?`<p class="an en" lang="en">${full(q)}</p>`:''}${q.j?`<p>${q.j}</p>`:''}<p>${q.w}</p><button class="again" id="r${q.n}" data-q="${q.n}" data-r="1">この問題を解き直す</button></div>`:'';
+ let s=wrong(q.s).replace(/___/g,'<u>&nbsp;</u>');
+ for(const m of (q.d||'').match(/下線部 ([A-Za-z ]+?) (?=[とのぁ-ん])/g)||[]){const k=m.slice(4).trim();s=s.replace(k,`<span style="text-decoration:underline;text-underline-offset:4px">${k}</span>`)}
+ return `<p class="st"><b>${q.n}</b><span>${q.d||q.e?`<span class="jp">${q.d||'誤りを1か所見つけて、正しい形に直しなさい。'}</span>`:''}<span class="en" lang="en">${s}</span></span></p>${body}${ex}`;
+}
+const point=g=>`<div class="pt"><h3>${view==='p'?g.t:'ポイント整理'}</h3><dl>${g.p.map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><p class="mem"><span>${g.m}</span></p></div>`;
+const REL={t:['第3章','tai.html'],k:['第11章','kankeishi.html'],z:['第16章','zenchishi.html'],h:['第15章','hitei.html']};
+const rel=g=>`<div class="ex rel"><p><b>関連問題があります。</b>次の形は、ほかの章で練習します。重複を避けるため、ここには問題を載せていません。</p><ul>${g.rel.map(x=>`<li><a href="${REL[x[0]][1]}" target="_blank" rel="noopener">${REL[x[0]][0]} ${x[1]}番</a><span class="en" lang="en">${x[2]}</span><span>${x[3]}</span></li>`).join('')}</ul></div>`;
+function sheet(){
+ $('cells').innerHTML=G.map((g,i)=>`<h3>${g.t}</h3>${g.rel?`<p class="key" style="margin:0">関連問題：${g.rel.map(x=>REL[x[0]][0]+x[1]+'番').join('・')}</p>`:''}<div class="cells">${Q.filter(q=>q.g===i).map(q=>`<a href="#q${q.n}" class="${done(q)?'r'+A[q.id].r:''}" aria-label="${q.n}番 ${done(q)?['不正解','正解','答えを見た'][A[q.id].r]:'未解答'}">${q.n}</a>`).join('')}</div>`).join('');
+ const ok=Q.filter(q=>A[q.id]?.r===1).length,d=Q.filter(done).length,miss=Q.filter(q=>done(q)&&A[q.id].r!==1).length;
+ $('score').innerHTML=`正解 ${ok}／${Q.length}<small>${d<Q.length?`残り ${Q.length-d}問`:'全問終了'}${miss?`　要復習 ${miss}問`:''}</small>`;
+ $('all').textContent=d===Q.length?'すべての正解を隠す':'すべての正解を表示';
+}
+function draw(){
+ $('vq').setAttribute('aria-pressed',view==='q');$('vp').setAttribute('aria-pressed',view==='p');$('redo').setAttribute('aria-pressed',!!only);
+ $('redo').textContent=only?'全部の問題に戻る':'間違えた問題だけ解き直す';
+ $('list').innerHTML=(only&&!only.length?'<p id="none">間違えた問題はまだありません。</p>':'')+G.map((g,i)=>{
+  if(view==='p')return `<section class="g">${point(g)}</section>`;
+  const L=Q.filter(q=>q.g===i&&(!only||only.includes(q.id)));
+  return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
+ sheet();save();
+}
+function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function judge(q){
+ const st=A[q.id]||{},v=st.v||[];
+ if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
+  A[q.id]={v,r:+q.f.every((x,k)=>x.some(a=>norm(a)===norm(v[k])))}}
+ else{if(v.length<q.r.length){$('c'+q.n+'-'+q.c.findIndex((_,i)=>!v.includes(i))).focus();return}
+  A[q.id]={v,r:+(v.map(i=>q.c[i]).join('|')===q.r.join('|'))}}
+ upd(q,'e'+q.n);
+}
+let arm=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.cells a');
+ if(a){const n=+a.hash.slice(2);if(!$('q'+n)){view='q';only=null;draw()}e.preventDefault();$('q'+n).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'&&arm){arm=0;$('reset').textContent='最初から解き直す'}
+ if(b.dataset.q){const q=Q[b.dataset.q-1],D=b.dataset;if(D.r){delete A[q.id];upd(q,q.o?`o${q.n}-1`:q.f?`f${q.n}-0`:`c${q.n}-0`);return}if(done(q))return;
+  if(D.o)A[q.id]={v:+D.o,r:+(+D.o===q.a)},upd(q,'e'+q.n);
+  else if(D.c)A[q.id]={v:[...(A[q.id]?.v||[]),+D.c]},upd(q,'j'+q.n);
+  else if(D.x)A[q.id].v.splice(+D.x,1),upd(q,'j'+q.n);
+  else if(D.j)judge(q);
+  else if(D.s)A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2},upd(q,'e'+q.n);
+ }
+ else if(b.id==='vq')view='q',draw();
+ else if(b.id==='vp')view='p',draw();
+ else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
+ else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
+window.__T={Q,G,full};
+}
+</script></body></html>
