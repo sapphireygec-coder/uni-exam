@@ -63,7 +63,24 @@ input.ng{background:var(--mark)}
 @media(max-width:860px){#main{grid-template-columns:minmax(0,1fr);gap:24px}#sheet{position:static;max-height:none}#up{display:inline-flex}}
 @media(max-width:520px){.op,.act,.ex{margin-left:0}.pt dl div{grid-template-columns:minmax(0,1fr);gap:0}.op{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p></nav><div id="list"></div></main>
+<style>
+#send{border:2px solid var(--rose);padding:16px 18px;margin-bottom:90px;max-width:760px}
+#send h2{font-size:21px;line-height:1.4;color:var(--rose)}#send p{margin:6px 0}
+#send label{display:block;font-weight:700;margin-top:10px}#send input,#send textarea{display:block;width:100%;max-width:26em;margin-top:4px;font:17px/1.5 "Zen Kaku Gothic New",sans-serif}
+#send textarea{max-width:none;height:84px;color:inherit;background:var(--bg);border:1.5px solid var(--rose);border-radius:6px;padding:8px 10px}
+#send .row{margin-top:14px}#msg{font-weight:700}#send .sm{font-size:15px;color:var(--soft)}
+#tosend{display:block;text-align:center;text-decoration:none;margin-top:12px;padding-block:8px}
+</style>
+<main class="in" id="main"><nav id="sheet" aria-label="問題の一覧"><p id="score" aria-live="polite"></p><div id="cells"></div><p class="key">黒：正解　黄色：不正解　点線：答えを見た</p><a class="b go" id="tosend" href="#send">結果を先生に送る</a></nav><div id="list"></div></main>
+<section class="in"><div id="send"><h2>結果を先生に送信する</h2>
+<p>途中でも送信できます。続きを解いたら、もう一度送信してください。</p>
+<label for="wid">受講者番号</label><input id="wid" maxlength="30" autocomplete="off">
+<label for="wnm">ニックネーム</label><input id="wnm" maxlength="30" autocomplete="off">
+<p class="sm">どちらか一方で送信できます。本名は書かないでください。次からは自動で入ります。</p>
+<label for="wnt">ひとこと（わからなかった点、質問など。書かなくてもかまいません）</label><textarea id="wnt" maxlength="500"></textarea>
+<div class="row"><button class="b go" id="go">結果を先生に送信する</button><button class="b" id="cp" hidden>結果をコピーする</button></div>
+<p id="msg" role="status"></p>
+<p class="sm">先生に届くもの：番号・ニックネーム、日時、正解数、間違えた問題と答えを見た問題、ひとこと</p></div></section>
 <a class="b go" id="up" href="#sheet">一覧へ戻る</a>
 <script>
 {
@@ -157,6 +174,10 @@ try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 // A[id]={r:1正解 0不正解 2答えを見た, v:選んだ番号または入力, d:整序の途中}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}hot?.snapshot?.(()=>({A,only,view}))};
 const done=q=>A[q.id]&&A[q.id].r!==undefined;
+// F[id]:最初に答えたときの結果（解き直しても変わらない）
+let F={};try{F=JSON.parse(localStorage.getItem(KEY+'-first'))||{}}catch(e){}
+const keepF=()=>{try{localStorage.setItem(KEY+'-first',JSON.stringify(F))}catch(e){}};
+for(const k in A)if(A[k].r!==undefined&&F[k]===undefined)F[k]=A[k].r;
 const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const cap=(q,s)=>q.s.startsWith('___')?s[0].toUpperCase()+s.slice(1):s;
@@ -192,7 +213,7 @@ function draw(){
   return L.length||g.rel&&!only?`<section class="g"><h2>${g.t}</h2>${L.map(q=>`<article id="q${q.n}">${card(q)}</article>`).join('')}${g.rel?rel(g):''}${point(g)}</section>`:''}).join('');
  sheet();save();
 }
-function upd(q,f){const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
+function upd(q,f){if(done(q)&&F[q.id]===undefined){F[q.id]=A[q.id].r;keepF()}const e=$('q'+q.n);if(e)e.innerHTML=card(q);sheet();save();if(f)$(f)?.focus({preventScroll:true})}
 function judge(q){
  const st=A[q.id]||{},v=st.v||[];
  if(q.f){if(q.f.some((_,k)=>!norm(v[k]))){$('f'+q.n+'-'+q.f.findIndex((_,k)=>!norm(v[k]))).focus();return}
@@ -218,10 +239,38 @@ document.addEventListener('click',e=>{
  else if(b.id==='vp')view='p',draw();
  else if(b.id==='all'){view='q';if(Q.every(done))Q.forEach(q=>{if(A[q.id].r===2)delete A[q.id]});else Q.forEach(q=>{if(!done(q))A[q.id]={v:q.o?0:A[q.id]?.v||[],r:2}});draw()}
  else if(b.id==='redo'){view='q';if(only)only=null;else{only=Q.filter(q=>done(q)&&A[q.id].r!==1).map(q=>q.id);only.forEach(i=>delete A[i])}draw()}
- else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};only=null;view='q';draw()}}
+ else if(b.id==='reset'){if(!arm){arm=1;b.textContent='もう一度押すと記録を消します'}else{arm=0;b.textContent='最初から解き直す';A={};F={};keepF();only=null;view='q';draw()}}
 });
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;const q=Q[t.dataset.q-1];A[q.id]={v:q.f.map((_,k)=>$('f'+q.n+'-'+k).value)};save()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.q&&e.target.tagName==='INPUT')judge(Q[e.target.dataset.q-1])});
+
+// ---- 結果の送信 ----
+const SEND='https://script.google.com/macros/s/AKfycbzhd4zkcotkjfxXLhMh4sYa-mmsjLvrSP0GTFwk88sEOF51l_UKxOCurx7ulgX8VfmT/exec',CH=document.querySelector('h1 small').textContent+' '+document.querySelector('h1').lastChild.textContent.replace('自主トレ問題集','').trim();
+let sent='';
+{const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ $('wid').value=get('bunpou-id');$('wnm').value=get('bunpou-name');sent=get(KEY+'-sent');
+ $('wid').oninput=()=>put('bunpou-id',$('wid').value);$('wnm').oninput=()=>put('bunpou-name',$('wnm').value);
+ const ans=q=>q.e?q.f[1][0]:q.f?q.f.map(x=>x[0]).join(' / '):q.c?q.r.join(' '):q.o[q.a-1];
+ const lst=t=>Q.filter(t).map(q=>{const s=ans(q);return q.n+'番 '+(s.length>40?s.slice(0,40)+'…':s)}).join('、');
+ const data=()=>{const D=Q.filter(done),n=r=>D.filter(q=>A[q.id].r===r).length;
+  return {ch:CH,id:$('wid').value.trim(),name:$('wnm').value.trim(),done:D.length,total:Q.length,ok:n(1),ng:n(0),seen:n(2),rate:D.length?Math.round(n(1)/D.length*100):0,
+   parts:G.map((g,i)=>{const L=Q.filter(q=>q.g===i&&done(q));return L.length?g.t+' '+L.filter(q=>A[q.id].r===1).length+'/'+L.length:''}).filter(Boolean).join('、'),
+   first:lst(q=>F[q.id]===0),misses:lst(q=>A[q.id]?.r===0),seenList:lst(q=>A[q.id]?.r===2),note:$('wnt').value.trim()}};
+ const say=t=>$('msg').textContent=t;
+ $('go').onclick=async()=>{const d=data(),b=$('go');
+  if(!d.id&&!d.name){say('受講者番号かニックネームを入れてください。');$('wid').focus();return}
+  if(!d.done){say('1問以上解いてから送信してください。');return}
+  const sig=JSON.stringify(d);if(sig===sent){say('この結果はもう送信してあります。');return}
+  b.disabled=true;b.textContent='送信しています…';say('');let ok=false;
+  const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),30000);
+  try{const r=await fetch(SEND,{method:'POST',body:sig,signal:ab.signal});ok=(await r.text()).trim()==='ok'}catch(e){}
+  clearTimeout(tm);b.disabled=false;b.textContent='結果を先生に送信する';
+  if(ok){sent=sig;put(KEY+'-sent',sig);$('cp').hidden=true;const t=new Date();say(`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} に送信しました。おつかれさまでした。`)}
+  else{$('cp').hidden=false;say('送信を確認できませんでした。電波のよい所でもう一度押すか、「結果をコピーする」で先生に送ってください。')}
+ };
+ $('cp').onclick=async()=>{const d=data(),t=`${d.ch}\n${d.id} ${d.name}\n正解 ${d.ok}／解答 ${d.done}（全${d.total}問）\n最初に間違えた問題：${d.first||'なし'}\nまだ正解していない問題：${d.misses||'なし'}\n答えを見た問題：${d.seenList||'なし'}\nひとこと：${d.note||'なし'}`;
+  try{await navigator.clipboard.writeText(t);say('コピーしました。メールなどに貼り付けて、先生に送ってください。')}catch(e){$('wnt').value=t;$('wnt').select();say('上の欄に結果を出しました。選択してコピーしてください。')}};
+}
 draw();hot?.ready?.(d=>{if(d?.A){({A,only,view}=d);draw()}});
 window.__T={Q,G,full};
 }
